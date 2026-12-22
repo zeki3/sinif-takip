@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sınıf Takip">
+<meta name="theme-color" content="#EEF2F6">
+<title>Sınıf Takip • Çubuklu Osmaniye &amp; Mehmet Akif</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231E293B'/%3E%3Crect x='26' y='30' width='128' height='26' rx='8' fill='%233B82F6'/%3E%3Crect x='26' y='68' width='56' height='36' rx='8' fill='%23F8FAFC'/%3E%3Crect x='98' y='68' width='56' height='36' rx='8' fill='%23F8FAFC'/%3E%3Crect x='26' y='114' width='56' height='36' rx='8' fill='%23E2E8F0'/%3E%3Crect x='98' y='114' width='56' height='36' rx='8' fill='%2310B981'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #EEF2F6;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFC;
+  --border: #D9E2EC;
+  --border-strong: #CBD5E1;
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --muted: #64748B;
+  --accent: #2563EB;
+  --accent-soft: #DBEAFE;
+  --accent-ink: #1D4ED8;
+  --teal: #0D9488;
+  --teal-soft: #CCFBF1;
+  --teal-ink: #0F766E;
+  --green: #16A34A;
+  --green-soft: #DCFCE7;
+  --amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --red: #DC2626;
+  --red-soft: #FEE2E2;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: contain;
+}
+body.school-ma {
+  --accent: #0D9488;
+  --accent-soft: #CCFBF1;
+  --accent-ink: #0F766E;
+}
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+.app-shell {
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: calc(82px + var(--safe-bottom));
+}
+
+/* Sticky Header */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(238, 242, 246, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: calc(8px + var(--safe-top)) 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.school-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.school-seg {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #E2E8F0;
+  padding: 3px;
+  border-radius: 12px;
+  gap: 3px;
+}
+.school-btn {
+  padding: 7px 6px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-align: center;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.school-btn.active {
+  background: var(--surface);
+  color: var(--accent-ink);
+  box-shadow: 0 1px 3px rgba(15,23,42,0.12);
+}
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow);
+}
+.icon-btn:active { transform: scale(0.95); }
+
+.class-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.class-pills::-webkit-scrollbar { display: none; }
+.class-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.class-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.pill-count {
+  font-size: 10.5px;
+  opacity: 0.85;
+  font-weight: 700;
+}
+
+.content {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* Onboarding Banner when roster is empty */
+.setup-banner {
+  background: linear-gradient(135deg, #1E293B, #334155);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.16);
+}
+.setup-banner h3 {
+  margin: 0 0 5px;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.setup-banner p {
+  margin: 0 0 11px;
+  font-size: 12px;
+  color: #CBD5E1;
+  line-height: 1.45;
+}
+.setup-btn {
+  width: 100%;
+  background: #3B82F6;
+  color: #FFFFFF;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.setup-btn:active { opacity: 0.85; }
+
+/* Yearly Plan Strip (Sınıf Defteri) */
+.plan-strip-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  background: var(--surface);
+}
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.wk-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wk-arrow:active { background: #E2E8F0; }
+.plan-summary {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 2px 4px;
+}
+.plan-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wk-badge {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 800;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.wk-date {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.today-chip {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.plan-preview-line {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 3px;
+}
+.chev {
+  font-size: 12px;
+  color: var(--muted);
+  transition: transform 0.2s;
+  padding: 4px;
+}
+.chev.open { transform: rotate(180deg); }
+
+.plan-body {
+  border-top: 1px solid var(--border);
+  padding: 10px 12px 12px;
+  background: var(--surface-2);
+  display: none;
+}
+.plan-body.open { display: block; }
+.defter-box {
+  background: #FFFFFF;
+  border: 1.5px solid var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 9px 10px;
+  margin-bottom: 9px;
+}
+.defter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.sec-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-ink);
+}
+.copy-btn {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.copy-btn:active { opacity: 0.75; }
+.outcome-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: pre-line;
+}
+.process-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.process-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.process-text {
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: pre-line;
+  line-height: 1.45;
+}
+
+/* Activity & Rollover Card */
+.rollover-banner {
+  background: var(--amber-soft);
+  border-bottom: 1px solid #FDE68A;
+  padding: 9px 11px;
+}
+.rollover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.rollover-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: #92400E;
+}
+.rollover-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #78350F;
+}
+.rollover-note {
+  font-size: 12px;
+  color: #92400E;
+  margin-top: 2px;
+  background: rgba(255,255,255,0.65);
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+.rollover-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.mini-btn {
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.mini-btn.green { background: var(--green-soft); color: #15803D; border-color: #BBF7D0; }
+.mini-btn.green.solid { background: var(--green); color: #fff; border-color: var(--green); }
+.mini-btn.amber { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+.mini-btn.slate { background: var(--surface-2); color: var(--ink-2); border-color: var(--border); }
+.mini-btn.accent { background: var(--accent-soft); color: var(--accent-ink); border-color: transparent; }
+
+.act-box {
+  padding: 10px 11px;
+}
+.act-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.act-env-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.act-status-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.act-status-pill.done { background: var(--green-soft); color: #15803D; }
+.act-status-pill.rolled { background: var(--amber-soft); color: #92400E; }
+.act-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.act-desc {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.mat-link-wrap {
+  margin-top: 7px;
+}
+.mat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 8px;
+  text-decoration: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mat-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  max-width: 100%;
+  word-break: break-word;
+}
+.act-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Toolbar */
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+}
+.tool-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: var(--shadow);
+}
+.tool-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.mode-hint {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1E40AF;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Board / Teacher Desk Bar (IMMEDIATELY below toolbar!) */
+.board-bar {
+  background: #1E293B;
+  color: #F8FAFC;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 11px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--shadow);
+}
+
+/* Lab Seating Grid (Left PC-01..07 | Corridor | Right PC-13..08) */
+.lab-room {
+  display: grid;
+  grid-template-columns: 1fr 22px 1fr;
+  gap: 6px;
+  align-items: start;
+}
+.lab-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.corridor {
+  align-self: stretch;
+  background: repeating-linear-gradient(
+    to bottom,
+    #E2E8F0 0px,
+    #E2E8F0 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 220px;
+}
+.corridor span {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  color: #94A3B8;
+  background: var(--bg);
+  padding: 8px 2px;
+  border-radius: 4px;
+}
+.pc-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: var(--shadow);
+}
+.pc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3px 4px;
+}
+.pc-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+.move-here-btn {
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--accent);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.pc-slots {
+  display: grid;
+  gap: 5px;
+}
+.pc-slots.single { grid-template-columns: 1fr; }
+.pc-slots.double { grid-template-columns: 1fr 1fr; }
+.pc-empty {
+  height: 76px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #94A3B8;
+  background: var(--surface-2);
+}
+
+/* Classroom Seating Grid (Mehmet Akif: 3 double-desk columns x 4 rows + optional 5th row) */
+.class-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.class-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+}
+.desk-pair {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  box-shadow: var(--shadow);
+}
+
+/* Student Tile */
+.stu-tile {
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1.5px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  transition: transform 0.12s, border-color 0.12s;
+  width: 100%;
+}
+.stu-tile:active { transform: scale(0.97); }
+.stu-tile.swap-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+.stu-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+.pc-slots.single .stu-photo-wrap {
+  aspect-ratio: 16 / 10;
+}
+.stu-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+.stu-avatar {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  color: #475569;
+  background: linear-gradient(135deg, #E2E8F0, #CBD5E1);
+}
+.badge-score {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.28);
+}
+.badge-score.s1 { background: var(--red); }
+.badge-score.s2 { background: var(--amber); }
+.badge-score.s3 { background: var(--green); }
+
+.badge-warn {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: #991B1B;
+  color: #FEF2F2;
+  font-size: 9.5px;
+  font-weight: 800;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.28);
+}
+.stu-name-box {
+  padding: 3px 2px 4px;
+  background: #FFFFFF;
+  min-height: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.stu-first {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.15;
+}
+.stu-last {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.15;
+}
+.stu-name-hidden {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--accent-ink);
+  padding: 2px 0;
+}
+.desk-pair .stu-first { font-size: 9.5px; }
+.desk-pair .stu-last { font-size: 8px; }
+.desk-pair .badge-score { width: 17px; height: 17px; font-size: 10px; top: 2px; right: 2px; }
+.desk-pair .badge-warn { font-size: 8.5px; padding: 1px 3px; top: 2px; left: 2px; }
+.desk-empty {
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #94A3B8;
+  background: var(--surface-2);
+}
+.desk-empty.drop-ready {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* Large Card View */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.large-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  text-align: left;
+  position: relative;
+}
+.large-card.swap-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+.large-card .stu-photo-wrap {
+  aspect-ratio: 4 / 4.2;
+}
+.large-card-meta {
+  padding: 7px 8px;
+}
+.large-card-seat {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--accent-ink);
+  margin-bottom: 2px;
+}
+.large-card-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+/* Bottom Sticky Bar */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 8px 12px calc(8px + var(--safe-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 35;
+}
+.stats-mini {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+.stats-mini strong { color: var(--ink); }
+.bottom-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Modals & Bottom Sheets */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 60;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.backdrop.open { display: flex; }
+.sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: var(--safe-bottom);
+  animation: slideUp 0.18s ease-out;
+}
+@keyframes slideUp {
+  from { transform: translateY(28px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 99px;
+  background: #CBD5E1;
+  margin: 8px auto 4px;
+  flex-shrink: 0;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px 10px;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+  flex-shrink: 0;
+}
+.sheet-body {
+  padding: 12px 14px 18px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.close-x {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+
+/* Student Detail Sheet */
+.stu-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.stu-hero-img {
+  width: 68px;
+  height: 84px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center 15%;
+  background: #E2E8F0;
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+.stu-hero-avatar {
+  width: 68px;
+  height: 84px;
+  border-radius: 12px;
+  background: #CBD5E1;
+  color: #334155;
+  font-size: 24px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.stu-hero-info h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.stu-hero-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.sheet-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--surface-2);
+  padding: 4px;
+  border-radius: 11px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+.sheet-tab {
+  padding: 7px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.sheet-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.score-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.score-btn {
+  padding: 12px 6px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.12s;
+}
+.score-btn .num { font-size: 22px; font-weight: 900; line-height: 1.1; }
+.score-btn .lbl { font-size: 11px; font-weight: 700; }
+.score-btn.s1 { color: var(--red); border-color: #FECACA; background: #FEF2F2; }
+.score-btn.s1.active { background: var(--red); color: #fff; border-color: var(--red); }
+.score-btn.s2 { color: #B45309; border-color: #FDE68A; background: #FFFBEB; }
+.score-btn.s2.active { background: var(--amber); color: #fff; border-color: var(--amber); }
+.score-btn.s3 { color: #15803D; border-color: #BBF7D0; background: #F0FDF4; }
+.score-btn.s3.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+.beh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.beh-chip {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-align: left;
+}
+.beh-chip:active {
+  background: var(--red-soft);
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+.input-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.text-input, .text-area {
+  width: 100%;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+}
+.text-input:focus, .text-area:focus { border-color: var(--accent); }
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.danger-btn {
+  background: var(--red-soft);
+  color: #991B1B;
+  border: 1px solid #FECACA;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+.log-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  font-size: 12px;
+}
+.log-item-text { color: #7F1D1D; font-weight: 600; }
+.log-item-date { font-size: 10.5px; color: #991B1B; opacity: 0.8; }
+.log-del {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.8);
+  color: #991B1B;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.hist-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.hist-pill {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.hist-pill.s1 { background: var(--red-soft); color: #991B1B; }
+.hist-pill.s2 { background: var(--amber-soft); color: #92400E; }
+.hist-pill.s3 { background: var(--green-soft); color: #166534; }
+
+/* Settings & Report */
+.setting-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px;
+  margin-bottom: 10px;
+}
+.setting-card h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.setting-card p {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.report-table th, .report-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.report-table th {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--surface-2);
+  position: sticky;
+  top: 0;
+}
+
+/* All Year Activities List */
+.yr-item {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 9px 10px;
+  margin-bottom: 7px;
+  background: var(--surface);
+}
+.yr-item.current {
+  border-color: var(--accent);
+  background: #F8FAFF;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: calc(16px + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  background: #0F172A;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s;
+  box-shadow: 0 6px 20px rgba(15,23,42,0.25);
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-header">
+    <div class="school-bar">
+      <div class="school-seg">
+        <button class="school-btn active" id="btnSchoolCO" onclick="switchSchool('co')">Çubuklu Osmaniye</button>
+        <button class="school-btn" id="btnSchoolMA" onclick="switchSchool('ma')">Mehmet Akif</button>
+      </div>
+      <button class="icon-btn" title="Sınıf Özeti" onclick="openReportModal()">📊</button>
+      <button class="icon-btn" title="Ayarlar ve Yedekleme" onclick="openSettingsModal()">⚙️</button>
+    </div>
+    <div class="class-pills" id="classPills"></div>
+  </header>
+
+  <main class="content">
+    <!-- Hidden file input used by both Onboarding & Settings -->
+    <input type="file" id="importBackupInput" accept=".json,application/json" style="display:none" onchange="importPackageOrBackup(event)">
+
+    <!-- First-run Onboarding Banner (Only shown when no students are loaded on this device) -->
+    <section class="setup-banner" id="setupBanner" style="display:none">
+      <h3>🔐 Öğrenci Paketi Henüz Bu Cihaza Yüklenmedi</h3>
+      <p>Gizlilik için öğrenci isimleri ve fotoğrafları GitHub'da tutulmaz. Telefonunuzdaki <strong>ogrenci_paketi.json</strong> dosyasını bir kez seçin; veriler yalnızca bu iPhone'un hafızasında saklanır.</p>
+      <button class="setup-btn" onclick="document.getElementById('importBackupInput').click()">📂 ogrenci_paketi.json Dosyasını Yükle</button>
+    </section>
+
+    <!-- 1. Fixed Yearly Plan Strip (Sınıf Defteri) -->
+    <section class="card" id="planCard">
+      <div class="plan-strip-head">
+        <div class="week-nav">
+          <button class="wk-arrow" onclick="changeWeek(-1)" aria-label="Önceki Hafta">‹</button>
+          <button class="wk-arrow" onclick="changeWeek(1)" aria-label="Sonraki Hafta">›</button>
+        </div>
+        <button class="plan-summary" onclick="togglePlanOpen()">
+          <div class="plan-meta-row">
+            <span class="wk-badge" id="planWeekBadge">14. Hafta</span>
+            <span class="wk-date" id="planDateText">21–25 Aralık 2026</span>
+            <span class="today-chip" id="btnJumpToday" style="display:none" onclick="event.stopPropagation(); jumpToday();">Bugün</span>
+          </div>
+          <div class="plan-preview-line" id="planPreviewLine">Yükleniyor...</div>
+        </button>
+        <button class="chev" id="planChev" onclick="togglePlanOpen()">▼</button>
+      </div>
+      <div class="plan-body" id="planBody">
+        <div class="defter-box">
+          <div class="defter-head">
+            <span class="sec-label">📘 Sınıf Defteri • Öğrenme Çıktısı</span>
+            <button class="copy-btn" onclick="copyOutcome()">📋 Kopyala</button>
+          </div>
+          <div class="outcome-text" id="planOutcomeFull"></div>
+        </div>
+        <div class="process-box">
+          <div class="process-label">Süreç Bileşenleri</div>
+          <div class="process-text" id="planProcessFull"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Activity & Rollover Card -->
+    <section class="card" id="activityCard">
+      <div id="rolloverContainer"></div>
+      <div class="act-box">
+        <div class="act-head">
+          <span class="act-env-pill" id="actEnvPill">Lab Uygulaması</span>
+          <span class="act-status-pill" id="actStatusPill" style="display:none"></span>
+        </div>
+        <div class="act-title" id="actTitle"></div>
+        <div class="act-desc" id="actDesc"></div>
+        <div class="mat-link-wrap" id="actMatWrap" style="display:none"></div>
+        <div class="act-actions">
+          <button class="mini-btn green" id="btnActDone" onclick="toggleActDone()">✓ Tamamlandı</button>
+          <button class="mini-btn amber" onclick="openRolloverModal()">↪ Haftaya Devret</button>
+          <button class="mini-btn slate" onclick="openEditActivityModal()">✏️ Düzenle / Link</button>
+          <button class="mini-btn accent" onclick="openAllYearModal()">📖 Tüm Yıl (37H)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Toolbar (Yer Değiştir | Ezberle | Görünüm) -->
+    <div class="toolbar">
+      <button class="tool-btn" id="btnSwapMode" onclick="toggleSwapMode()">⇄ Yer Değiştir</button>
+      <button class="tool-btn" id="btnQuizMode" onclick="toggleQuizMode()">🧠 Ezberle</button>
+      <button class="tool-btn" id="btnViewMode" onclick="toggleViewMode()">⊞ Kuşbakışı</button>
+    </div>
+    <div class="mode-hint" id="modeHint" style="display:none">
+      <span id="modeHintText"></span>
+      <button class="mini-btn slate" onclick="exitSpecialModes()">Bitir</button>
+    </div>
+
+    <!-- 4. TAHTA / ÖĞRETMEN MASASI (IMMEDIATELY below Yer Değiştir / Ezberle) -->
+    <div class="board-bar" id="boardBar">
+      <span>🖥️ TAHTA / ÖĞRETMEN MASASI</span>
+    </div>
+
+    <!-- 5. Seating Chart / Cards -->
+    <section id="seatingContainer"></section>
+  </main>
+</div>
+
+<!-- Sticky Bottom Bar -->
+<div class="bottom-bar">
+  <div class="stats-mini" id="bottomStats">Yükleniyor...</div>
+  <div class="bottom-actions">
+    <button class="mini-btn green" onclick="fillRemainingThree()">Boşlara 3 Ver</button>
+  </div>
+</div>
+
+<!-- Student Evaluation Bottom Sheet -->
+<div class="backdrop" id="studentModal" onclick="if(event.target===this) closeModal('studentModal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="stu-hero" id="stuHero"></div>
+      <button class="close-x" onclick="closeModal('studentModal')">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-tabs">
+        <button class="sheet-tab active" id="tabEval" onclick="setStudentTab('eval')">Bu Hafta (Puan &amp; Davranış)</button>
+        <button class="sheet-tab" id="tabHist" onclick="setStudentTab('hist')">Geçmiş &amp; Fotoğraf</button>
+      </div>
+      <div id="stuTabEval">
+        <div class="sec-label" id="scoreWeekLabel">Ders İçi Başarı ve Katılım (14. Hafta)</div>
+        <div class="score-grid">
+          <button class="score-btn s1" id="scBtn1" onclick="setScore(1)">
+            <span class="num">1</span><span class="lbl">Kötü</span>
+          </button>
+          <button class="score-btn s2" id="scBtn2" onclick="setScore(2)">
+            <span class="num">2</span><span class="lbl">Geliştirilmeli</span>
+          </button>
+          <button class="score-btn s3" id="scBtn3" onclick="setScore(3)">
+            <span class="num">3</span><span class="lbl">İyi</span>
+          </button>
+        </div>
+
+        <div class="sec-label" style="color:#991B1B;">⚠ Olumsuz Davranış Çetelesi (Dokun = Kaydet)</div>
+        <div class="beh-chips" id="behChips"></div>
+
+        <div class="input-row">
+          <input type="text" class="text-input" id="customBehInput" placeholder="Özel davranış notu yaz...">
+          <button class="primary-btn" onclick="addCustomBehavior()">+ Ekle</button>
+        </div>
+
+        <div class="sec-label" style="color:var(--muted); margin-top:6px;">Bu Hafta Kaydedilen Davranışlar</div>
+        <div class="log-list" id="weekBehList"></div>
+      </div>
+
+      <div id="stuTabHist" style="display:none">
+        <div class="sec-label" style="margin-bottom:6px;">Haftalık 1–2–3 Puan Geçmişi</div>
+        <div class="hist-scores" id="histScores"></div>
+        <div class="sec-label" style="color:#991B1B; margin-bottom:6px;">Tüm Olumsuz Davranış Kayıtları</div>
+        <div class="log-list" id="histBehList"></div>
+        <div class="setting-card" style="margin-top:14px;">
+          <h4>Öğrenci Fotoğrafı</h4>
+          <p>Fotoğrafı güncellemek veya eksik fotoğraf eklemek için cihazdan seçin (otomatik sıkıştırılır, cihazda kalır).</p>
+          <input type="file" id="photoUploadInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
+          <button class="primary-btn" onclick="document.getElementById('photoUploadInput').click()">📷 Fotoğraf Seç / Değiştir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Rollover Modal -->
+<div class="backdrop" id="rolloverModal" onclick="if(event.target===this) closeModal('rolloverModal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <strong style="font-size:15px;">↪ Etkinliği Sonraki Haftaya Devret</strong>
+      <button class="close-x" onclick="closeModal('rolloverModal')">×</button>
+    </div>
+    <div class="sheet-body">
+      <p style="margin:0 0 8px; font-size:12.5px; color:var(--ink-2);">
+        Sadece <strong id="rollClassLabel"></strong> şubesi için bir sonraki haftanın üstüne devir kartı eklenir. Yıllık plan sabit kalır.
+      </p>
+      <textarea class="text-area" id="rolloverNoteInput" rows="3" placeholder="Nerede kaldık? (Örn: 2. adımda zil çaldı, haftaya kaydetme ve sunumdan devam)"></textarea>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="primary-btn" style="flex:1;" onclick="saveRollover()">Sonraki Haftaya Devret</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Activity & Material Link Modal -->
+<div class="backdrop" id="editActModal" onclick="if(event.target===this) closeModal('editActModal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <strong style="font-size:15px;">✏️ Etkinlik &amp; Materyal Linki</strong>
+      <button class="close-x" onclick="closeModal('editActModal')">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sec-label" style="margin-bottom:4px;">Etkinlik Başlığı</div>
+      <input type="text" class="text-input" id="editActTitle" style="margin-bottom:10px;">
+      <div class="sec-label" style="margin-bottom:4px;">Uygulama Açıklaması / Adımlar</div>
+      <textarea class="text-area" id="editActDesc" rows="4" style="margin-bottom:10px;"></textarea>
+      <div class="sec-label" style="margin-bottom:4px;">🔗 Materyal / Antigravity Linki veya Dosya Adı (Opsiyonel)</div>
+      <input type="text" class="text-input" id="editActLink" placeholder="https://... veya Ahtapot_Etkinlik_Ogrenci.docx" style="margin-bottom:12px;">
+      <div class="btn-row">
+        <button class="primary-btn" style="flex:1;" onclick="saveEditedActivity()">Kaydet</button>
+        <button class="mini-btn slate" onclick="resetCurrentActivity()">Varsayılana Dön</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- All Year 37-Week Activities Modal -->
+<div class="backdrop" id="allYearModal" onclick="if(event.target===this) closeModal('allYearModal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <strong style="font-size:15px;" id="allYearTitle">📖 37 Haftalık Plan &amp; Etkinlikler</strong>
+      <button class="close-x" onclick="closeModal('allYearModal')">×</button>
+    </div>
+    <div class="sheet-body" id="allYearList"></div>
+  </div>
+</div>
+
+<!-- Report Modal -->
+<div class="backdrop" id="reportModal" onclick="if(event.target===this) closeModal('reportModal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <strong style="font-size:15px;" id="reportTitle">📊 Sınıf Değerlendirme Özeti</strong>
+      <button class="close-x" onclick="closeModal('reportModal')">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button class="primary-btn" onclick="exportClassCSV()">📥 CSV İndir (Excel)</button>
+      </div>
+      <div id="reportTableWrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Settings & Backup Modal -->
+<div class="backdrop" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <strong style="font-size:15px;">⚙️ Ayarlar, Yedekleme &amp; Etkinlikler</strong>
+      <button class="close-x" onclick="closeModal('settingsModal')">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="setting-card">
+        <h4>📂 Öğrenci Paketi &amp; Tam Yedekleme</h4>
+        <p>İlk kurulumda <strong>ogrenci_paketi.json</strong> dosyasını yükleyin. Yıl boyunca puan, davranış ve oturma düzenini tek JSON dosyasına yedekleyebilirsiniz.</p>
+        <div class="btn-row">
+          <button class="primary-btn" onclick="document.getElementById('importBackupInput').click()">📥 Paket / Yedek Yükle</button>
+          <button class="mini-btn slate" onclick="exportFullBackup()">💾 Tam Yedek İndir</button>
+        </div>
+      </div>
+
+      <div class="setting-card">
+        <h4>📚 Etkinlik &amp; Materyal Paketi Güncelleme</h4>
+        <p>Öğrenci puanlarına ve oturma düzenine dokunmadan yalnızca etkinlik başlıklarını, açıklamalarını ve Antigravity linklerini dışa/içe aktarın.</p>
+        <div class="btn-row">
+          <button class="mini-btn accent" onclick="exportActivitiesPack()">Etkinlikleri İndir</button>
+          <input type="file" id="importActInput" accept=".json,application/json" style="display:none" onchange="importActivitiesPack(event)">
+          <button class="mini-btn slate" onclick="document.getElementById('importActInput').click()">Etkinlik Paketi Yükle</button>
+        </div>
+      </div>
+
+      <div class="setting-card">
+        <h4>⚠ Davranış Listesine Yeni Madde Ekle</h4>
+        <p id="behSchoolHint">Aktif okul için hızlı seçim butonlarına yeni davranış maddesi ekleyin.</p>
+        <div class="input-row" style="margin-bottom:0;">
+          <input type="text" class="text-input" id="newBehPresetInput" placeholder="Örn: Klavye tuşlarıyla oynuyor">
+          <button class="primary-btn" onclick="addBehaviorPreset()">Ekle</button>
+        </div>
+      </div>
+
+      <div class="setting-card">
+        <h4>🔄 Sıfırlama</h4>
+        <p>Puan/davranışları temizleyebilir veya cihazdaki öğrenci listesi dahil tüm verileri silebilirsiniz.</p>
+        <div class="btn-row">
+          <button class="mini-btn amber" onclick="clearScoresOnly()">Puan &amp; Davranışları Temizle</button>
+          <button class="danger-btn" onclick="resetAllData()">Tüm Verileri Sil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const EMBEDDED = {"plans":{"5_bty":[{"w":1,"start":"2026-09-14","end":"2026-09-18","date":"14–18 Eylül 2026","outcome":"BTY.5.1.1. Günlük yaşamda kullanılan bilişim teknolojilerini sınıflandırabilme","process":"Öğrencilerle tanışma etkinliği, ders içerikleri ve TYMM BTY hakkında bilgilendirme yapılır.\na) Bilişim teknolojilerine ilişkin temel kavramları belirler.\nb) Geçmişten günümüze bilişim teknolojilerindeki benzerlikleri ve farklılıkları ilişkilendirir."},{"w":2,"start":"2026-09-21","end":"2026-09-25","date":"21–25 Eylül 2026","outcome":"BTY.5.1.1. Günlük yaşamda kullanılan bilişim teknolojilerini sınıflandırabilme\nBTY.5.1.2. Bilişim teknolojilerinin birey ve toplum üzerindeki etkilerini özetleyebilme","process":"c) Bilişim teknolojilerini kullanım alanlarına göre gruplandırır.\na) Farklı bilişim teknolojilerinin olumlu ve olumsuz yönleri ile ilgili çözümleme yapar.\nb) Farklı bilişim teknolojilerinin kullanımına göre fiziksel güvenlik önlemleri ile ilgili sınıflandırma yapar.\nc) Bilişim teknolojilerini kullanmanın beden ve ruh sağlığı üzerindeki etkilerini kendi cümleleriyle ifade eder."},{"w":3,"start":"2026-09-28","end":"2026-10-02","date":"28 Eylül–2 Ekim 2026","outcome":"BTY.5.1.3. Dijital vatandaşlık uygulamalarını sınıflandırabilme","process":"a) Dijital kimlik kavramını belirler.\nb) Dijital ayak izinin etkilerini bilişim teknolojilerinin kullanım alanları ile ilişkilendirir.\nc) Dijital vatandaşlık uygulamalarını kullanım alanlarına göre gruplandırır."},{"w":4,"start":"2026-10-05","end":"2026-10-09","date":"5–9 Ekim 2026","outcome":"BTY.5.1.4. Yapay zekâ ile ilgili temel kavramları ve özellikleri sorgulayabilme","process":"a) Yapay zekâ ile ilgili temel kavram ve özelliklere ilişkin merak ettiği konuları tanımlar.\nb) Yapay zekâ ile ilgili temel kavram ve özellikleri hakkında sorular sorar. c) Yapay zekâ ile ilgili temel kavram ve özellikleri hakkında bilgi toplar. ç) Yapay zekâ ile ilgili temel kavram ve özellikleri hakkında toplanan bilgilerin doğruluğunu değerlendirir. d) Yapay zekânın olası etkilerine ilişkin topladığı bilgiler üzerinden çıkarım yapar."},{"w":5,"start":"2026-10-12","end":"2026-10-16","date":"12–16 Ekim 2026","outcome":"OKUL TEMELLİ PLAN — Codeweek 2026","process":"Yerli ve millî teknolojiler temasıyla okul içi kodlama ve problem çözme etkinlikleri yapılır."},{"w":6,"start":"2026-10-19","end":"2026-10-23","date":"19–23 Ekim 2026","outcome":"BTY.5.1.5. Bilgisayar sistemlerini çözümleyebilme","process":"a) Bilgisayar sistemlerinin temel bileşenlerini belirler.\nb) Bilgisayar sistemlerinin temel bileşenleri arasındaki ilişkileri belirler.\n(Donanım konusu ele alınır.)"},{"w":7,"start":"2026-10-26","end":"2026-10-30","date":"26–30 Ekim 2026","outcome":"BTY.5.1.5. Bilgisayar sistemlerini çözümleyebilme","process":"b) Bilgisayar sistemlerinin temel bileşenleri arasındaki ilişkileri belirler.\n(Yazılım konusu ele alınır.)"},{"w":8,"start":"2026-11-02","end":"2026-11-06","date":"2–6 Kasım 2026","outcome":"BTY.5.1.6. Dosya ve klasör yönetimi ile ilgili temel işlemlerle çalışabilme","process":"a) Temel dosya ve klasör düzenleme işlemlerini belirler.\nb) Temel dosya ve klasör düzenleme işlemlerini kullanır.\nc) Dosya ve klasör sıkıştırma işlemlerini verimlilik kapsamında değerlendirir."},{"w":9,"start":"2026-11-09","end":"2026-11-13","date":"9–13 Kasım 2026","outcome":"BTY.5.2.1 Görsel düzenleme programlarından yararlanabilme\nBTY.5.2.2 Görsel için kurgu oluşturabilme","process":"a) Görsellerin temel özelliklerini tanır. b) Uygun görsel düzenleme programını belirler.\nc) Belirlenen görsel düzenleme programının arayüz özelliklerini kullanır.\nç) Kullanılan görsel düzenleme programını kullanım alanları/verimliliği açısından değerlendirir.\na) Görsel tasarlanacak gerçek hayat problemini belirler. b) Görsel hazırlama sürecinde kullanılacak hikâye/senaryo unsurlarını belirler."},{"w":10,"start":"2026-11-23","end":"2026-11-27","date":"23–27 Kasım 2026","outcome":"BTY.5.2.2 Görsel için kurgu oluşturabilme\nBTY.5.2.3 Görsel dosyası geliştirebilme","process":"c) Belirlenen unsurları kapsayan hikâye/senaryo oluşturur.\nç) Hikâyeyi/senaryoyu bütünlük/kullanışlılık açısından değerlendirir.\na) Tasarlanan hikâye/senaryo unsurlarına uygun bir görsel oluşturur.\nb) Oluşturulan görseli belirlenen ölçütler açısından değerlendirir"},{"w":11,"start":"2026-11-30","end":"2026-12-04","date":"30 Kasım–4 Aralık 2026","outcome":"BTY.5.2.4 Kelime işlemci programlarından yararlanabilme","process":"a) Kelime işlemci programlarının temel özelliklerini tanır. b) Uygun kelime işlemci programını belirler. c) Belirlenen kelime işlemci programının arayüz özelliklerini kullanır. ç) Kullanılan kelime işlemci programını kullanım alanları/verimliliği açısından değerlendirir."},{"w":12,"start":"2026-12-07","end":"2026-12-11","date":"7–11 Aralık 2026","outcome":"BTY.5.2.5 Kelime işlemci dosyası geliştirebilme","process":"a) Kelime işlemci dosyası oluşturur.\nb) Oluşturulan kelime işlemci dosyasını belirlenen ölçütler açısından değerlendirir."},{"w":13,"start":"2026-12-14","end":"2026-12-18","date":"14–18 Aralık 2026","outcome":"BTY.5.2.6 Sunum programlarından yararlanabilme","process":"a) Sunum programlarının temel özelliklerini tanır. b) Uygun sunum programını belirler.\nc) Belirlenen sunum programının arayüz özelliklerini kullanır. ç) Kullanılan sunum programını kullanım alanları/verimliliği açısından değer lendirir."},{"w":14,"start":"2026-12-21","end":"2026-12-25","date":"21–25 Aralık 2026","outcome":"BTY.5.2.7 Sunum dosyası geliştirebilme","process":"a) Sunum dosyası oluşturur.\nb) Oluşturulan sunum dosyasını belirlenen ölçütler açısından değerlendir"},{"w":15,"start":"2026-12-28","end":"2027-01-01","date":"28 Aralık 2026–1 Ocak 2027","outcome":"BTY.5.3.1. Bilgisayar ağları ve bileşenlerini sorgulayabilme","process":"a) Bilgisayar ağları ve bileşenleri ile ilgili merak ettiği konuları tanımlar. b) Bilgisayar ağları ve bileşenleri hakkında sorular sorar. c) Bilgisayar ağları ve bileşenleri hakkında bilgi toplar.\nç) Bilgisayar ağları ve bileşenleri hakkında topladığı bilgilerin doğruluğunu değerlendirir.\nd) Bilgisayar ağları ve bileşenleri hakkında topladığı bilgiler hakkında çıkarım yapar."},{"w":16,"start":"2027-01-04","end":"2027-01-08","date":"4–8 Ocak 2027","outcome":"BTY.5.3.2. Bilgisayar ağları ve bağlanma yöntemlerini sınıflandırabilme","process":"a) Bilgisayar ağlarında kullanılan bağlanma yöntemlerini belirler.\nb) Bilgisayar ağlarında kullanılan bağlanma yöntem ve teknolojilerini ilişkilendirir.\nc) Bilgisayar ağlarında kullanılan bileşenlerin işlevlerini gruplandırır."},{"w":17,"start":"2027-01-11","end":"2027-01-15","date":"11–15 Ocak 2027","outcome":"BTY.5.3.3. İnternet ile amacına uygun olarak çalışabilme","process":"a) İnternette bilgiye ulaşmak için uygun kaynakları belirler.\nb) Bilginin doğruluğunu değerlendirmek için internetteki farklı bilgi kaynaklarını kullanır.\nc) Bilgiye ulaşmak için kullandığı kaynakları uygunluk/verimlilik kapsamında değerlendirir."},{"w":18,"start":"2027-01-18","end":"2027-01-22","date":"18–22 Ocak 2027","outcome":"DÖNEM SONU ETKİNLİK HAFTASI — Dönem sonu değerlendirme ve paylaşım","process":"Dönem boyunca hazırlanan dijital ürünler paylaşılır ve öğrenme süreci değerlendirilir."},{"w":19,"start":"2027-02-08","end":"2027-02-12","date":"8–12 Şubat 2027","outcome":"BTY.5.4.1. Bilişim etiği kural ve ilkelerini yorumlayabilme","process":"a) Bilişim etiği ile ilgili temel kavramları inceler.\nb) Bilişim etiği kural ve ilkelerini bağlamdan kopmadan günlük hayatta kullanılacak şekilde dönüştürür.\nc) Bilişim etiği kural ve ilkelerine uygun davranmanın önemini yeniden ifade eder."},{"w":20,"start":"2027-02-15","end":"2027-02-19","date":"15–19 Şubat 2027","outcome":"BTY.5.4.2. Dijital ortamlarda gizlilik ve güvenlik önlemlerini yönetebilme","process":"a) Dijital ortamlarda karşılaşabileceği gizlilik ve güvenlik risklerini belirler.\nb) Dijital ortamlarda alabileceği gizlilik ve güvenlik önlemlerini belirler.\nc) Dijital ortamlarda bilgi gizliliği ve güvenliğinin temel bileşenlerini ayırt eder.\nç) Dijital ortamda karşılaşılan bir durumu gizlilik ve güvenlik önlemleri açısından değerlendirir."},{"w":21,"start":"2027-02-22","end":"2027-02-26","date":"22–26 Şubat 2027","outcome":"BTY.5.5.1. Yapay zekâ uygulamalarını sınıflandırabilme","process":"a) Yapay zekâ uygulamalarını belirler.\nb) Yapay zekâ uygulamalarının çalışma sistemi bileşenlerini ilişkilendirir."},{"w":22,"start":"2027-03-01","end":"2027-03-05","date":"1–5 Mart 2027","outcome":"BTY.5.5.1. Yapay zekâ uygulamalarını sınıflandırabilme","process":"c) Yapay zekâ uygulamalarını alt boyutlara göre gruplandırır."},{"w":23,"start":"2027-03-15","end":"2027-03-19","date":"15–19 Mart 2027","outcome":"BTY.5.5.2. Yapay zekâya ilişkin etik ve güvenlik/gizlilik önlemlerini yönetebilme","process":"a) Yapay zekâda etik ve güvenlik/gizlilik risklerini belirler.\nb) Yapay zekâda etik ve güvenlik/gizlilik önlemlerini belirler."},{"w":24,"start":"2027-03-22","end":"2027-03-26","date":"22–26 Mart 2027","outcome":"BTY.5.5.2. Yapay zekâya ilişkin etik ve güvenlik/gizlilik önlemlerini yönetebilme","process":"c) Yapay zekâda etik ilkelerin ve bilgi güvenliğinin/gizliliğinin temel bileşenlerini ayırt eder.\nç) Yapay zekâ uygulamalarını etik ilkeler ile e-güvenlik/e-gizlilik açısından değerlendirir."},{"w":25,"start":"2027-03-29","end":"2027-04-02","date":"29 Mart–2 Nisan 2027","outcome":"BTY.5.6.1. Problem çözümü için algoritmik düşünebilme","process":"a) Günlük yaşamda karşılaştığı bir problemi belirler.\nb) Belirlediği problemin girdi ve çıktılarını belirler."},{"w":26,"start":"2027-04-05","end":"2027-04-09","date":"5–9 Nisan 2027","outcome":"BTY.5.6.1. Problem çözümü için algoritmik düşünebilme","process":"c) Belirlediği problemin çözümüne ilişkin işlem adımlarını listeler."},{"w":27,"start":"2027-04-12","end":"2027-04-16","date":"12–16 Nisan 2027","outcome":"BTY.5.6.1. Problem çözümü için algoritmik düşünebilme","process":"ç) İşlem adımlarını akış şeması ile gösterir."},{"w":28,"start":"2027-04-19","end":"2027-04-23","date":"19–23 Nisan 2027","outcome":"BTY.5.6.2. Algoritma oluşturmada test edebilme-hata ayıklayabilme","process":"a) Geliştirdiği algoritmayı test eder."},{"w":29,"start":"2027-04-26","end":"2027-04-30","date":"26–30 Nisan 2027","outcome":"BTY.5.6.2. Algoritma oluşturmada test edebilme-hata ayıklayabilme","process":"b) Hataları ayıklayarak algoritmayı kullanıma hazır hâle getirir."},{"w":30,"start":"2027-05-03","end":"2027-05-07","date":"3–7 Mayıs 2027","outcome":"OKUL TEMELLİ PLAN — Bilişim Haftası","process":"Öğrencilerin dijital ürünleri paylaşılır; bilişim teknolojileri ve güvenli kullanım konulu etkinlikler yapılır."},{"w":31,"start":"2027-05-10","end":"2027-05-14","date":"10–14 Mayıs 2027","outcome":"BTY.5.6.3. Yazılım geliştirme sürecinde kullanılan bileşenlerden yararlanabilme","process":"a) Yazılım geliştirme sürecinin bileşenlerini tanımlar.\nb) Yazılım geliştirme sürecinin bileşenlerini kullanır.\nc) Yazılım geliştirme sürecinde kullandığı bileşenleri değerlendirir."},{"w":32,"start":"2027-05-20","end":"2027-05-21","date":"20–21 Mayıs 2027","outcome":"BTY.5.6.4. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"a) Blok tabanlı ortamda yazılım geliştirme sürecini planlar."},{"w":33,"start":"2027-05-24","end":"2027-05-28","date":"24–28 Mayıs 2027","outcome":"BTY.5.6.4. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"b) Blok tabanlı ortamda yazılımı tasarlar.\nc) Blok tabanlı ortamda yazılımı oluşturur."},{"w":34,"start":"2027-05-31","end":"2027-06-04","date":"31 Mayıs–4 Haziran 2027","outcome":"BTY.5.6.4. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"b) Blok tabanlı ortamda yazılımı tasarlar.\nc) Blok tabanlı ortamda yazılımı oluşturur."},{"w":35,"start":"2027-06-07","end":"2027-06-11","date":"7–11 Haziran 2027","outcome":"BTY.5.6.4. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"b) Blok tabanlı ortamda yazılımı tasarlar.\nc) Blok tabanlı ortamda yazılımı oluşturur."},{"w":36,"start":"2027-06-14","end":"2027-06-18","date":"14–18 Haziran 2027","outcome":"BTY.5.6.4. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"ç) Blok tabanlı ortamda oluşturulan yazılımı değerlendirir."},{"w":37,"start":"2027-06-21","end":"2027-06-25","date":"21–25 Haziran 2027","outcome":"BTY.5.6.4. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"ç) Blok tabanlı ortamda oluşturulan yazılımı değerlendirir."}],"6_bty":[{"w":1,"start":"2026-09-14","end":"2026-09-18","date":"14–18 Eylül 2026","outcome":"BTY.6.1.1. Yenilikçi bilişim teknolojilerini sınıflandırabilme","process":"a) Yenilikçi bilişim teknolojilerine ilişkin kavramları belirler.\nb) Yenilikçi teknolojileri, bilişim teknolojilerinin günlük hayatı kolaylaştırmadaki\nrolüyle ilişkilendirir.\nc) Yenilikçi bilişim teknolojilerini kullanım alanlarına göre gruplandırır."},{"w":2,"start":"2026-09-21","end":"2026-09-25","date":"21–25 Eylül 2026","outcome":"BTY.6.1.2. Bilişim teknolojinin gelecekteki durumlarına yönelik çıkarım yapabilme","process":"a) Bilişim teknolojilerinin günümüze kadar olan gelişiminden yola çıkarak varsayımlarda\nbulunur. b) Bilişim teknolojilerinin gelecekteki olası durumlarına yönelik örüntüleri listeler.\nc) Bilişim teknolojilerinin gelecekteki olası durumlarına yönelik karşılaştırmalar\nyapar. ç) Bilişim teknolojilerinin olası gelişimlerinin toplum üzerindeki etkilerine ilişkin\nönermeler sunar. d) Bilişim teknolojilerinin olası gelişimlerinin toplum üzerindeki etkilerini değerlendirir."},{"w":3,"start":"2026-09-28","end":"2026-10-02","date":"28 Eylül–2 Ekim 2026","outcome":"BTY.6.2.1. Tablolama programlarından yararlanabilme","process":"a) Tablolama programlarının temel özelliklerini tanır.\nb) Uygun tablolama programını belirler.\nc) Belirlenen tablolama programının arayüz özelliklerini kullanır.\nç) Kullanılan tablolama programını kullanım alanları/verimliliği açısından değerlendirir."},{"w":4,"start":"2026-10-05","end":"2026-10-09","date":"5–9 Ekim 2026","outcome":"BTY.6.2.2. Tablolama programlarının kullanımına yönelik problemleri belirleyebilme\nBTY.6.2.3. Tablolama dosyasında kullanılacak verileri toplayabilme ve düzenleyebilme\nBTY.6.2.4. Tablolama programları kullanarak bulgulara ulaşabilme","process":"a) Tablolama programlarının kullanımına uygun gerçek yaşam durumunu belirler.\nb) Bağlam içerisinde veriye dayalı cevaplanabilecek araştırma soruları oluşturur.\na) Tablolama dosyasında kullanılacak verileri toplama süreci için plan yapar.\nb) Tablolama dosyasında kullanılacak verileri elde eder.\nc) Tablolama dosyasında kullanılacak verileri kullanıma hazır hâle getirir.\na) Bulgulara ulaşmak için uygun analiz yöntemlerini seçer.\nb) Tablolama programları kullanarak verileri işler.\nc) Tablolama programları kullanarak verileri analiz eder.\nç) Tablolama programları kullanarak verileri görselleştirir."},{"w":5,"start":"2026-10-12","end":"2026-10-16","date":"12–16 Ekim 2026","outcome":"OKUL TEMELLİ PLAN — Codeweek 2026","process":"Yerli ve millî teknolojiler temasıyla okul içi kodlama ve problem çözme etkinlikleri yapılır."},{"w":6,"start":"2026-10-19","end":"2026-10-23","date":"19–23 Ekim 2026","outcome":"BTY.6.2.5. Ses düzenleme programlarından yararlanabilme\nBTY.6.2.6. Ses dosyası için kurgu oluşturabilme","process":"a) Ses düzenleme programlarının temel özelliklerini tanır.\nb) Uygun ses düzenleme programını belirler.\nc) Belirlenen ses düzenleme programının arayüz özelliklerini kullanır.\nç) Kullanılan ses düzenleme programını kullanım alanları/verimliliği açısından değerlendirir.\na) Ses dosyası hazırlanacak gerçek hayat problemini belirler.\nb) Ses dosyası hazırlama sürecinde kullanılacak hikâye/senaryo unsurlarını belirler.\nc) Belirlenen unsurları kapsayan hikâye/senaryo oluşturur.\nç) Hikâyeyi/senaryoyu bütünlük/kullanışlılık açısından değerlendirir."},{"w":7,"start":"2026-10-26","end":"2026-10-30","date":"26–30 Ekim 2026","outcome":"BTY.6.2.7. Ses dosyası geliştirebilme","process":"a) Tasarlanan hikâye/senaryo unsurlarından uyumlu bir ses dosyası oluşturur.\nb) Oluşturulan sesi belirlenen ölçütler açısından değerlendirir."},{"w":8,"start":"2026-11-02","end":"2026-11-06","date":"2–6 Kasım 2026","outcome":"BTY.6.2.8. Video düzenleme programlarından yararlanabilme\nBTY.6.2.9. Video dosyası için kurgu oluşturabilme","process":"a) Video düzenleme programlarının temel özelliklerini tanır.\nb) Uygun video düzenleme programını belirler.\nc) Belirlenen video düzenleme programının arayüz özelliklerini kullanır.\nç) Kullanılan video düzenleme programını kullanım alanları/verimliliği açısından\ndeğerlendirir.\na) Video dosyası hazırlanacak gerçek hayat problemini belirler.\nb) Video dosyası hazırlama sürecinde kullanılacak hikâye/senaryo unsurlarını belirler.\nc) Belirlenen unsurları kapsayan hikâye/senaryo oluşturur.\nç) Hikâyeyi/senaryoyu bütünlük/kullanışlılık açısından değerlendirir."},{"w":9,"start":"2026-11-09","end":"2026-11-13","date":"9–13 Kasım 2026","outcome":"BTY.6.2.10. Video dosyası geliştirebilme","process":"a) Tasarlanan hikâye/senaryo unsurlarından uyumlu bir video dosyası oluşturur.\nb) Oluşturulan videoyu belirlenen ölçütler açısından değerlendirir."},{"w":10,"start":"2026-11-23","end":"2026-11-27","date":"23–27 Kasım 2026","outcome":"BTY.6.2.10. Video dosyası geliştirebilme\nBTY.6.3.1. İnternet ile amacına uygun olarak çalışabilme","process":"a) Tasarlanan hikâye/senaryo unsurlarından uyumlu bir video dosyası oluşturur.\nb) Oluşturulan videoyu belirlenen ölçütler açısından değerlendirir.\na) İleri düzey arama yapmak için kullanabileceği arama motorlarını belirler.\nb) Belirlediği arama motorlarını kullanır.\nc) Öğrendiği yeni internet teknolojilerini verimlilik kapsamında değerlendirir."},{"w":11,"start":"2026-11-30","end":"2026-12-04","date":"30 Kasım–4 Aralık 2026","outcome":"BTY.6.3.1. İnternet ile amacına uygun olarak çalışabilme\nBTY.6.3.2. İletişim teknolojilerini sınıflandırabilme","process":"a) İleri düzey arama yapmak için kullanabileceği arama motorlarını belirler.\nb) Belirlediği arama motorlarını kullanır.\nc) Öğrendiği yeni internet teknolojilerini verimlilik kapsamında değerlendirir.\na) Farklı ve eş zamanlı iletişim sürecinde kullanılan bileşenleri belirler.\nb) İletişim araçlarını türlerine göre ilişkilendirir.\nc) İletişim süreci açısından kullanılan araçları gruplandırır.\na) Farklı ve eş zamanlı olarak kullanılan iletişim teknolojilerini amacına uygun olarak belirler.\nb) Bir e-posta aracını amacına uygun olarak kullanır.\nc) İletişim araçlarını kullanım amaçlarına uygunluğu açısından değerlendirir."},{"w":12,"start":"2026-12-07","end":"2026-12-11","date":"7–11 Aralık 2026","outcome":"BTY.6.3.3. İletişim teknolojileri ile çalışabilme\nBTY.6.4.1. Bilişim etiği kapsamında güvenlik önlemlerini yönetebilme","process":"a) Farklı ve eş zamanlı iletişim sürecinde kullanılan bileşenleri belirler.\nb) İletişim araçlarını türlerine göre ilişkilendirir.\nc) İletişim süreci açısından kullanılan araçları gruplandırır.\na) Farklı ve eş zamanlı olarak kullanılan iletişim teknolojilerini amacına uygun olarak belirler.\nb) Bir e-posta aracını amacına uygun olarak kullanır.\nc) İletişim araçlarını kullanım amaçlarına uygunluğu açısından değerlendirir.\na) Bilişim etiği kapsamındaki güvenlik risklerini belirler.\nb) Bilişim etiği kapsamındaki güvenlik risklerine karşı alınabilecek önlemleri belirler.\nc) Bilişim suçların türlerini bilişim etiği kapsamında ayırt eder.\nç) Karşılaşılan bilişim suçu veya bilişim etiği ihlalini güvenlik önlemleri açısından\ndeğerlendirir."},{"w":13,"start":"2026-12-14","end":"2026-12-18","date":"14–18 Aralık 2026","outcome":"BTY.6.4.2.Telif hakkı kavramını sorgulayabilme\nBTY.6.4.3. Siber ortamda güvenlik önlemlerini yönetebilme","process":"a) Telif hakkı kavramı hakkında merak ettiği konuları tanımlar.\nb) Telif hakkı kavramı hakkında sorular sorar.\nc) Telif hakkı kavramı hakkında bilgi toplar.\nç) Telif hakkı kavramı hakkında topladığı bilgilerin doğruluğunu değerlendirir.\nd) Telif hakkı kavramı hakkında topladığı bilgiler üzerinden çıkarım yapar.\na) Siber ortamda güvenlik risklerini belirler.\nb) Siber ortamda güvenlik önlemlerini belirler.\nc) Siber ortamda bilgi güvenliğinin temel bileşenlerini ayırt eder.\nç) Siber ortamdaki örnek bir durumu güvenlik önlemleri açısından değerlendirir."},{"w":14,"start":"2026-12-21","end":"2026-12-25","date":"21–25 Aralık 2026","outcome":"BTY.6.4.4.Kullanım haklarına göre lisans türlerini karşılaştırabilme\nBTY.6.5.1. Yapay zekâ girdileri hakkında bilgi toplayabilme","process":"a) Kullanım haklarına göre lisans türlerinin özellikleri belirler\nb) Kullanım haklarına göre lisans türlerinin benzerliklerini listeler\nc) Kullanım haklarına göre lisans türlerinin farklılıklarını listeler\na) Yapay zekâ girdileriyle ilgili gerekli bilgilere ulaşmak için kullanacağı\naraçları belirler.\nb) Belirlediği araçları kullanarak yapay zekâ girdileri hakkındaki bilgileri bulur.\nc) Yapay zekâ girdileri hakkındaki ulaşılan bilgileri doğrular.\nç) Yapay zekâ girdileri hakkındaki ulaşılan bilgileri kaydeder."},{"w":15,"start":"2026-12-28","end":"2027-01-01","date":"28 Aralık 2026–1 Ocak 2027","outcome":"BTY.6.5.1. Yapay zekâ girdileri hakkında bilgi toplayabilme","process":"a) Yapay zekâ girdileriyle ilgili gerekli bilgilere ulaşmak için kullanacağı\naraçları belirler.\nb) Belirlediği araçları kullanarak yapay zekâ girdileri hakkındaki bilgileri bulur.\nc) Yapay zekâ girdileri hakkındaki ulaşılan bilgileri doğrular.\nç) Yapay zekâ girdileri hakkındaki ulaşılan bilgileri kaydeder."},{"w":16,"start":"2027-01-04","end":"2027-01-08","date":"4–8 Ocak 2027","outcome":"BTY.6.5.2. Yapay zekâ araç ve teknolojileri ile çalışabilme","process":"a) Kullanacağı yapay zekâ aracını amacına uygun olarak belirler.\nb) Belirlediği yapay zekâ aracını kullanır.\nc) Kullandığı yapay zekâ aracını uygunluk/verimlilik kapsamında değerlendirir."},{"w":17,"start":"2027-01-11","end":"2027-01-15","date":"11–15 Ocak 2027","outcome":"BTY.6.5.2. Yapay zekâ araç ve teknolojileri ile çalışabilme\nBTY.6.5.3. Yapay zekâ araç ve teknolojileri ile model geliştirebilme","process":"a) Kullanacağı yapay zekâ aracını amacına uygun olarak belirler.\nb) Belirlediği yapay zekâ aracını kullanır.\nc) Kullandığı yapay zekâ aracını uygunluk/verimlilik kapsamında değerlendirir.\na) Yapay zekâ araç ve teknolojileri ile yapılacak olan modelde gerçek hayat problemini\nbelirler.\nb) Problemin çözümü için bir model oluşturur.\nc) Yapay zekâ uygulamasında geliştirilen modeli uygular.\nç) Yapay zekâ uygulamasındaki modelin süreç ve sonuçlarını değerlendirir."},{"w":18,"start":"2027-01-18","end":"2027-01-22","date":"18–22 Ocak 2027","outcome":"DÖNEM SONU ETKİNLİK HAFTASI — Dönem sonu değerlendirme ve paylaşım","process":"Dönem boyunca hazırlanan dijital ürünler paylaşılır ve öğrenme süreci değerlendirilir."},{"w":19,"start":"2027-02-08","end":"2027-02-12","date":"8–12 Şubat 2027","outcome":"BTY.6.5.3. Yapay zekâ araç ve teknolojileri ile model geliştirebilme","process":"a) Yapay zekâ araç ve teknolojileri ile yapılacak olan modelde gerçek hayat problemini\nbelirler.\nb) Problemin çözümü için bir model oluşturur.\nc) Yapay zekâ uygulamasında geliştirilen modeli uygular.\nç) Yapay zekâ uygulamasındaki modelin süreç ve sonuçlarını değerlendirir."},{"w":20,"start":"2027-02-15","end":"2027-02-19","date":"15–19 Şubat 2027","outcome":"BTY.6.6.1. Blok tabanlı ortamda yazılım geliştirme sürecinde kullanılan bileşenlerden\nyararlanabilme","process":"a) Blok tabanlı ortamında yazılım geliştirme süreci bileşenlerini tanır.\nb) Blok tabanlı ortamda yazılım geliştirme süreci bileşenlerini kullanır.\nc) Blok tabanlı ortamda yazılım geliştirme süreci bileşenlerini değerlendirir."},{"w":21,"start":"2027-02-22","end":"2027-02-26","date":"22–26 Şubat 2027","outcome":"BTY.6.6.1. Blok tabanlı ortamda yazılım geliştirme sürecinde kullanılan bileşenlerden\nyararlanabilme","process":"a) Blok tabanlı ortamında yazılım geliştirme süreci bileşenlerini tanır.\nb) Blok tabanlı ortamda yazılım geliştirme süreci bileşenlerini kullanır.\nc) Blok tabanlı ortamda yazılım geliştirme süreci bileşenlerini değerlendirir."},{"w":22,"start":"2027-03-01","end":"2027-03-05","date":"1–5 Mart 2027","outcome":"BTY.6.6.1. Blok tabanlı ortamda yazılım geliştirme sürecinde kullanılan bileşenlerden\nyararlanabilme","process":"a) Blok tabanlı ortamında yazılım geliştirme süreci bileşenlerini tanır.\nb) Blok tabanlı ortamda yazılım geliştirme süreci bileşenlerini kullanır.\nc) Blok tabanlı ortamda yazılım geliştirme süreci bileşenlerini değerlendirir."},{"w":23,"start":"2027-03-15","end":"2027-03-19","date":"15–19 Mart 2027","outcome":"BTY.6.6.2. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"a) Blok tabanlı ortamda yazılım geliştirme sürecini planlar.\nb) Blok tabanlı ortamda yazılımı tasarlar.\nc) Blok tabanlı ortamda yazılımı oluşturur.\nç) Blok tabanlı ortamda oluşturulan yazılımı değerlendirir."},{"w":24,"start":"2027-03-22","end":"2027-03-26","date":"22–26 Mart 2027","outcome":"BTY.6.6.2. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"a) Blok tabanlı ortamda yazılım geliştirme sürecini planlar.\nb) Blok tabanlı ortamda yazılımı tasarlar.\nc) Blok tabanlı ortamda yazılımı oluşturur.\nç) Blok tabanlı ortamda oluşturulan yazılımı değerlendirir."},{"w":25,"start":"2027-03-29","end":"2027-04-02","date":"29 Mart–2 Nisan 2027","outcome":"BTY.6.6.2. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"a) Blok tabanlı ortamda yazılım geliştirme sürecini planlar.\nb) Blok tabanlı ortamda yazılımı tasarlar.\nc) Blok tabanlı ortamda yazılımı oluşturur.\nç) Blok tabanlı ortamda oluşturulan yazılımı değerlendirir."},{"w":26,"start":"2027-04-05","end":"2027-04-09","date":"5–9 Nisan 2027","outcome":"BTY.6.6.2. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"a) Blok tabanlı ortamda yazılım geliştirme sürecini planlar.\nb) Blok tabanlı ortamda yazılımı tasarlar.\nc) Blok tabanlı ortamda yazılımı oluşturur.\nç) Blok tabanlı ortamda oluşturulan yazılımı değerlendirir."},{"w":27,"start":"2027-04-12","end":"2027-04-16","date":"12–16 Nisan 2027","outcome":"BTY.6.6.2. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"a) Blok tabanlı ortamda yazılım geliştirme sürecini planlar.\nb) Blok tabanlı ortamda yazılımı tasarlar.\nc) Blok tabanlı ortamda yazılımı oluşturur.\nç) Blok tabanlı ortamda oluşturulan yazılımı değerlendirir."},{"w":28,"start":"2027-04-19","end":"2027-04-23","date":"19–23 Nisan 2027","outcome":"BTY.6.6.2. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme","process":"a) Blok tabanlı ortamda yazılım geliştirme sürecini planlar.\nb) Blok tabanlı ortamda yazılımı tasarlar.\nc) Blok tabanlı ortamda yazılımı oluşturur."},{"w":29,"start":"2027-04-26","end":"2027-04-30","date":"26–30 Nisan 2027","outcome":"BTY.6.6.2. Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme\nBTY.6.6.3. Blok tabanlı ortamda yapay zekâ destekli ürün ortaya koyabilme","process":"ç) Blok tabanlı ortamda oluşturulan yazılımı değerlendirir.\na) Blok tabanlı ortamda yapay zekâ destekli ürün için gereksinimleri belirler.\nb) Blok tabanlı ortamda yapay zekâ destekli ürün için kullanılacak araç gereçleri\nseçer.\nc) Blok tabanlı ortamda yapay zekâ destekli ürün oluşturur.\nç) Blok tabanlı ortamda yapay zekâ destekli ürünü belirlenen ölçütleri karşılayacak\nşekilde çalışır hâle getirir."},{"w":30,"start":"2027-05-03","end":"2027-05-07","date":"3–7 Mayıs 2027","outcome":"OKUL TEMELLİ PLAN — Bilişim Haftası","process":"Öğrencilerin dijital ürünleri paylaşılır; bilişim teknolojileri ve güvenli kullanım konulu etkinlikler yapılır."},{"w":31,"start":"2027-05-10","end":"2027-05-14","date":"10–14 Mayıs 2027","outcome":"BTY.6.6.3. Blok tabanlı ortamda yapay zekâ destekli ürün ortaya koyabilme","process":"a) Blok tabanlı ortamda yapay zekâ destekli ürün için gereksinimleri belirler.\nb) Blok tabanlı ortamda yapay zekâ destekli ürün için kullanılacak araç gereçleri\nseçer.\nc) Blok tabanlı ortamda yapay zekâ destekli ürün oluşturur.\nç) Blok tabanlı ortamda yapay zekâ destekli ürünü belirlenen ölçütleri karşılayacak\nşekilde çalışır hâle getirir."},{"w":32,"start":"2027-05-20","end":"2027-05-21","date":"20–21 Mayıs 2027","outcome":"BTY.6.6.3. Blok tabanlı ortamda yapay zekâ destekli ürün ortaya koyabilme","process":"a) Blok tabanlı ortamda yapay zekâ destekli ürün için gereksinimleri belirler.\nb) Blok tabanlı ortamda yapay zekâ destekli ürün için kullanılacak araç gereçleri\nseçer.\nc) Blok tabanlı ortamda yapay zekâ destekli ürün oluşturur.\nç) Blok tabanlı ortamda yapay zekâ destekli ürünü belirlenen ölçütleri karşılayacak\nşekilde çalışır hâle getirir."},{"w":33,"start":"2027-05-24","end":"2027-05-28","date":"24–28 Mayıs 2027","outcome":"BTY.6.6.3. Blok tabanlı ortamda yapay zekâ destekli ürün ortaya koyabilme","process":"a) Blok tabanlı ortamda yapay zekâ destekli ürün için gereksinimleri belirler.\nb) Blok tabanlı ortamda yapay zekâ destekli ürün için kullanılacak araç gereçleri\nseçer.\nc) Blok tabanlı ortamda yapay zekâ destekli ürün oluşturur.\nç) Blok tabanlı ortamda yapay zekâ destekli ürünü belirlenen ölçütleri karşılayacak\nşekilde çalışır hâle getirir."},{"w":34,"start":"2027-05-31","end":"2027-06-04","date":"31 Mayıs–4 Haziran 2027","outcome":"BTY.6.6.3. Blok tabanlı ortamda yapay zekâ destekli ürün ortaya koyabilme","process":"a) Blok tabanlı ortamda yapay zekâ destekli ürün için gereksinimleri belirler.\nb) Blok tabanlı ortamda yapay zekâ destekli ürün için kullanılacak araç gereçleri\nseçer.\nc) Blok tabanlı ortamda yapay zekâ destekli ürün oluşturur.\nç) Blok tabanlı ortamda yapay zekâ destekli ürünü belirlenen ölçütleri karşılayacak\nşekilde çalışır hâle getirir."},{"w":35,"start":"2027-06-07","end":"2027-06-11","date":"7–11 Haziran 2027","outcome":"BTY.6.6.3. Blok tabanlı ortamda yapay zekâ destekli ürün ortaya koyabilme","process":"a) Blok tabanlı ortamda yapay zekâ destekli ürün için gereksinimleri belirler.\nb) Blok tabanlı ortamda yapay zekâ destekli ürün için kullanılacak araç gereçleri\nseçer.\nc) Blok tabanlı ortamda yapay zekâ destekli ürün oluşturur.\nç) Blok tabanlı ortamda yapay zekâ destekli ürünü belirlenen ölçütleri karşılayacak\nşekilde çalışır hâle getirir."},{"w":36,"start":"2027-06-14","end":"2027-06-18","date":"14–18 Haziran 2027","outcome":"BTY.6.6.3. Blok tabanlı ortamda yapay zekâ destekli ürün ortaya koyabilme","process":"a) Blok tabanlı ortamda yapay zekâ destekli ürün için gereksinimleri belirler.\nb) Blok tabanlı ortamda yapay zekâ destekli ürün için kullanılacak araç gereçleri\nseçer.\nc) Blok tabanlı ortamda yapay zekâ destekli ürün oluşturur.\nç) Blok tabanlı ortamda yapay zekâ destekli ürünü belirlenen ölçütleri karşılayacak\nşekilde çalışır hâle getirir."},{"w":37,"start":"2027-06-21","end":"2027-06-25","date":"21–25 Haziran 2027","outcome":"YIL SONU ETKİNLİK HAFTASI — Dijital ürünlerin paylaşımı ve yıl sonu değerlendirmesi","process":"Yıl boyunca geliştirilen dijital ürünler paylaşılır ve öğrenme süreci değerlendirilir."}],"7_ds":[{"w":1,"start":"2026-09-14","end":"2026-09-18","date":"14–18 Eylül 2026","outcome":"DS.2.1.1. Dijital sanat eserlerini estetik açıdan yorumlayabilme","process":"a) Dijital sanat eserlerinde yer alan görsel ögeler ile konu/mesaj arasında ilişki kurar.\nb) Dijital sanat eserinin teması ya da destekleyici temaları hakkında çıkarım yapar."},{"w":2,"start":"2026-09-21","end":"2026-09-25","date":"21–25 Eylül 2026","outcome":"DS.2.1.1. Dijital sanat eserlerini estetik açıdan yorumlayabilme","process":"a) Dijital sanat eserlerinde yer alan görsel ögeler ile konu/mesaj arasında ilişki kurar.\nb) Dijital sanat eserinin teması ya da destekleyici temaları hakkında çıkarım yapar."},{"w":3,"start":"2026-09-28","end":"2026-10-02","date":"28 Eylül–2 Ekim 2026","outcome":"DS.2.2.1. Dijital sanat içeriklerinde telif hakkı türlerini karşılaştırabilme","process":"a) Telif hakkı, lisans türleri ve açık kaynak kavramlarının özelliklerini belirler.\nb) Telif hakkı, lisans türleri ve açık kaynak kavramlarının etik ve yasal yönleri açısından benzerliklerini listeler.\nc) Telif hakkı, lisans türleri ve açık kaynak kavramları arasındaki farklılıkları listeler."},{"w":4,"start":"2026-10-05","end":"2026-10-09","date":"5–9 Ekim 2026","outcome":"DS.2.2.2. Dijital içeriklerdeki etik risklerle ilgili dijital güvenlik önlemlerini yönetebilme","process":"a) Dijital içerik üretiminde karşılaşılabilecek etik riskleri belirler.\nb) Yapay zekâ ile içerik üretiminde etik ve şeffaf kullanıma yönelik ilkeleri ve alınabilecek güvenlik önlemlerini belirler.\nc) Bilgi güvenliğinin temel bileşenlerini ayırt eder.\nç) Etik ihlallerle üretilen dijital içerikleri değerlendirir."},{"w":5,"start":"2026-10-12","end":"2026-10-16","date":"12–16 Ekim 2026","outcome":"DS.2.3.1. Tasarım ilkelerinin dijital ürünlere katkısını yorumlayabilme","process":"a) Dijital ürünlerin konusuyla görsel bileşenler arasında ilişki kurar.\nb) Dijital ürünlerin tasarım ilkelerine uygunluğuna ilişkin çıkarım yapar."},{"w":6,"start":"2026-10-19","end":"2026-10-23","date":"19–23 Ekim 2026","outcome":"DS.2.3.1. Tasarım ilkelerinin dijital ürünlere katkısını yorumlayabilme","process":"a) Dijital ürünlerin konusuyla görsel bileşenler arasında ilişki kurar.\nb) Dijital ürünlerin tasarım ilkelerine uygunluğuna ilişkin çıkarım yapar."},{"w":7,"start":"2026-10-26","end":"2026-10-30","date":"26–30 Ekim 2026","outcome":"DS.2.3.2. Dijital ürün oluşturmada tasarım ilkelerinden yararlanabilme","process":"a) Dijital ürün oluşturma ve düzenlemede kullanılan tasarım ilkelerini tanır.\nb) Dijital ürün oluşturma ve düzenlemede kullanılan tasarım ilkelerini belirler.\nc) Dijital ürün oluşturma ve düzenlemede belirlediği tasarım ilkelerini kullanır.\nç) Tasarım ilkelerine uygun olarak geliştirdiği dijital ürünü değerlendirir."},{"w":8,"start":"2026-11-02","end":"2026-11-06","date":"2–6 Kasım 2026","outcome":"DS.2.3.2. Dijital ürün oluşturmada tasarım ilkelerinden yararlanabilme","process":"a) Dijital ürün oluşturma ve düzenlemede kullanılan tasarım ilkelerini tanır.\nb) Dijital ürün oluşturma ve düzenlemede kullanılan tasarım ilkelerini belirler.\nc) Dijital ürün oluşturma ve düzenlemede belirlediği tasarım ilkelerini kullanır.\nç) Tasarım ilkelerine uygun olarak geliştirdiği dijital ürünü değerlendirir."},{"w":9,"start":"2026-11-09","end":"2026-11-13","date":"9–13 Kasım 2026","outcome":"DS.2.3.2. Dijital ürün oluşturmada tasarım ilkelerinden yararlanabilme","process":"a) Dijital ürün oluşturma ve düzenlemede kullanılan tasarım ilkelerini tanır.\nb) Dijital ürün oluşturma ve düzenlemede kullanılan tasarım ilkelerini belirler.\nc) Dijital ürün oluşturma ve düzenlemede belirlediği tasarım ilkelerini kullanır.\nç) Tasarım ilkelerine uygun olarak geliştirdiği dijital ürünü değerlendirir."},{"w":10,"start":"2026-11-23","end":"2026-11-27","date":"23–27 Kasım 2026","outcome":"DS.2.4.1. Animasyon geliştirme araçlarından yararlanabilme","process":"a) Animasyon geliştirme sürecinde kullanılan dijital araç ve yöntemleri tanır.\nb) Animasyon geliştirme sürecine uygun dijital araç ve yöntemleri belirler.\nc) Animasyon geliştirme için belirlenen dijital araç ve yöntemleri kullanır.\nç) Animasyon geliştirmede kullanılan dijital araç ve yöntemleri değerlendirir."},{"w":11,"start":"2026-11-30","end":"2026-12-04","date":"30 Kasım–4 Aralık 2026","outcome":"DS.2.4.1. Animasyon geliştirme araçlarından yararlanabilme","process":"a) Animasyon geliştirme sürecinde kullanılan dijital araç ve yöntemleri tanır.\nb) Animasyon geliştirme sürecine uygun dijital araç ve yöntemleri belirler.\nc) Animasyon geliştirme için belirlenen dijital araç ve yöntemleri kullanır.\nç) Animasyon geliştirmede kullanılan dijital araç ve yöntemleri değerlendirir."},{"w":12,"start":"2026-12-07","end":"2026-12-11","date":"7–11 Aralık 2026","outcome":"DS.2.4.1. Animasyon geliştirme araçlarından yararlanabilme","process":"a) Animasyon geliştirme sürecinde kullanılan dijital araç ve yöntemleri tanır.\nb) Animasyon geliştirme sürecine uygun dijital araç ve yöntemleri belirler.\nc) Animasyon geliştirme için belirlenen dijital araç ve yöntemleri kullanır.\nç) Animasyon geliştirmede kullanılan dijital araç ve yöntemleri değerlendirir."},{"w":13,"start":"2026-12-14","end":"2026-12-18","date":"14–18 Aralık 2026","outcome":"DS.2.4.1. Animasyon geliştirme araçlarından yararlanabilme","process":"a) Animasyon geliştirme sürecinde kullanılan dijital araç ve yöntemleri tanır.\nb) Animasyon geliştirme sürecine uygun dijital araç ve yöntemleri belirler.\nc) Animasyon geliştirme için belirlenen dijital araç ve yöntemleri kullanır.\nç) Animasyon geliştirmede kullanılan dijital araç ve yöntemleri değerlendirir."},{"w":14,"start":"2026-12-21","end":"2026-12-25","date":"21–25 Aralık 2026","outcome":"DS.2.4.1. Animasyon geliştirme araçlarından yararlanabilme","process":"a) Animasyon geliştirme sürecinde kullanılan dijital araç ve yöntemleri tanır.\nb) Animasyon geliştirme sürecine uygun dijital araç ve yöntemleri belirler.\nc) Animasyon geliştirme için belirlenen dijital araç ve yöntemleri kullanır.\nç) Animasyon geliştirmede kullanılan dijital araç ve yöntemleri değerlendirir."},{"w":15,"start":"2026-12-28","end":"2027-01-01","date":"28 Aralık 2026–1 Ocak 2027","outcome":"DS.2.4.2. Dijital hikâye geliştirme araçlarından yararlanabilme","process":"a) Dijital hikâye geliştirme sürecinde kullanılan dijital araç ve yöntemleri tanır.\nb) Dijital hikâye geliştirme sürecine uygun dijital araç ve yöntemleri belirler.\nc) Dijital hikâye geliştirme için belirlenen dijital araç ve yöntemleri kullanır.\nç) Dijital hikâye geliştirmede kullanılan dijital araç ve yöntemleri değerlendirir."},{"w":16,"start":"2027-01-04","end":"2027-01-08","date":"4–8 Ocak 2027","outcome":"DS.2.4.2. Dijital hikâye geliştirme araçlarından yararlanabilme","process":"a) Dijital hikâye geliştirme sürecinde kullanılan dijital araç ve yöntemleri tanır.\nb) Dijital hikâye geliştirme sürecine uygun dijital araç ve yöntemleri belirler.\nc) Dijital hikâye geliştirme için belirlenen dijital araç ve yöntemleri kullanır.\nç) Dijital hikâye geliştirmede kullanılan dijital araç ve yöntemleri değerlendirir."},{"w":17,"start":"2027-01-11","end":"2027-01-15","date":"11–15 Ocak 2027","outcome":"DS.2.4.2. Dijital hikâye geliştirme araçlarından yararlanabilme","process":"a) Dijital hikâye geliştirme sürecinde kullanılan dijital araç ve yöntemleri tanır.\nb) Dijital hikâye geliştirme sürecine uygun dijital araç ve yöntemleri belirler.\nc) Dijital hikâye geliştirme için belirlenen dijital araç ve yöntemleri kullanır.\nç) Dijital hikâye geliştirmede kullanılan dijital araç ve yöntemleri değerlendirir."},{"w":18,"start":"2027-01-18","end":"2027-01-22","date":"18–22 Ocak 2027","outcome":"DS.2.4.2. Dijital hikâye geliştirme araçlarından yararlanabilme","process":"a) Dijital hikâye geliştirme sürecinde kullanılan dijital araç ve yöntemleri tanır.\nb) Dijital hikâye geliştirme sürecine uygun dijital araç ve yöntemleri belirler.\nc) Dijital hikâye geliştirme için belirlenen dijital araç ve yöntemleri kullanır.\nç) Dijital hikâye geliştirmede kullanılan dijital araç ve yöntemleri değerlendirir."},{"w":19,"start":"2027-02-08","end":"2027-02-12","date":"8–12 Şubat 2027","outcome":"DS.2.5.1. Dijital ürün geliştirmede yapay zekâ araçlarından yararlanabilme","process":"a) Dijital ürün geliştirme sürecinde kullanılan yapay zekâ araçlarını tanır.\nb) Dijital ürün geliştirme sürecine uygun yapay zekâ araçlarını belirler.\nc) Dijital ürün geliştirme sürecinde belirlenen yapay zekâ araçlarını etik ilkelere uygun biçimde kullanır.\nç) Dijital ürün geliştirme sürecinde kullanılan yapay zekâ araçlarını değerlendirir."},{"w":20,"start":"2027-02-15","end":"2027-02-19","date":"15–19 Şubat 2027","outcome":"DS.2.5.1. Dijital ürün geliştirmede yapay zekâ araçlarından yararlanabilme","process":"a) Dijital ürün geliştirme sürecinde kullanılan yapay zekâ araçlarını tanır.\nb) Dijital ürün geliştirme sürecine uygun yapay zekâ araçlarını belirler.\nc) Dijital ürün geliştirme sürecinde belirlenen yapay zekâ araçlarını etik ilkelere uygun biçimde kullanır.\nç) Dijital ürün geliştirme sürecinde kullanılan yapay zekâ araçlarını değerlendirir."},{"w":21,"start":"2027-02-22","end":"2027-02-26","date":"22–26 Şubat 2027","outcome":"DS.2.5.1. Dijital ürün geliştirmede yapay zekâ araçlarından yararlanabilme","process":"a) Dijital ürün geliştirme sürecinde kullanılan yapay zekâ araçlarını tanır.\nb) Dijital ürün geliştirme sürecine uygun yapay zekâ araçlarını belirler.\nc) Dijital ürün geliştirme sürecinde belirlenen yapay zekâ araçlarını etik ilkelere uygun biçimde kullanır.\nç) Dijital ürün geliştirme sürecinde kullanılan yapay zekâ araçlarını değerlendirir."},{"w":22,"start":"2027-03-01","end":"2027-03-05","date":"1–5 Mart 2027","outcome":"DS.2.5.1. Dijital ürün geliştirmede yapay zekâ araçlarından yararlanabilme","process":"a) Dijital ürün geliştirme sürecinde kullanılan yapay zekâ araçlarını tanır.\nb) Dijital ürün geliştirme sürecine uygun yapay zekâ araçlarını belirler.\nc) Dijital ürün geliştirme sürecinde belirlenen yapay zekâ araçlarını etik ilkelere uygun biçimde kullanır.\nç) Dijital ürün geliştirme sürecinde kullanılan yapay zekâ araçlarını değerlendirir."},{"w":23,"start":"2027-03-15","end":"2027-03-19","date":"15–19 Mart 2027","outcome":"DS.2.5.2. Yapay zekâ araçları ile geliştirilen dijital sanat eserlerini etik açıdan yorumlayabilme","process":"a) Yapay zekâ araçları ile geliştirilen dijital ürünler ile konu-mesaj arasında ilişki kurar.\nb) Dijital sanat eserlerinin teması ya da destekleyici temaları hakkında çıkarım yapar."},{"w":24,"start":"2027-03-22","end":"2027-03-26","date":"22–26 Mart 2027","outcome":"DS.2.5.2. Yapay zekâ araçları ile geliştirilen dijital sanat eserlerini etik açıdan yorumlayabilme","process":"a) Yapay zekâ araçları ile geliştirilen dijital ürünler ile konu-mesaj arasında ilişki kurar.\nb) Dijital sanat eserlerinin teması ya da destekleyici temaları hakkında çıkarım yapar."},{"w":25,"start":"2027-03-29","end":"2027-04-02","date":"29 Mart–2 Nisan 2027","outcome":"DS.2.5.2. Yapay zekâ araçları ile geliştirilen dijital sanat eserlerini etik açıdan yorumlayabilme","process":"a) Yapay zekâ araçları ile geliştirilen dijital ürünler ile konu-mesaj arasında ilişki kurar.\nb) Dijital sanat eserlerinin teması ya da destekleyici temaları hakkında çıkarım yapar."},{"w":26,"start":"2027-04-05","end":"2027-04-09","date":"5–9 Nisan 2027","outcome":"DS.2.6.1. Dijital tasarım sürecinde üç boyutlu animasyon geliştirme araçlarından yararlanabilme","process":"a) Üç boyutlu modelleme araçlarını tanır.\nb) Üç boyutlu modelleme araçlarını belirler.\nc) Üç boyutlu modelleme araçlarını kullanır.\nç) Oluşturduğu üç boyutlu tasarımı görsel tasarım ilkeleri açısından değerlendirir."},{"w":27,"start":"2027-04-12","end":"2027-04-16","date":"12–16 Nisan 2027","outcome":"DS.2.6.1. Dijital tasarım sürecinde üç boyutlu animasyon geliştirme araçlarından yararlanabilme","process":"a) Üç boyutlu modelleme araçlarını tanır.\nb) Üç boyutlu modelleme araçlarını belirler.\nc) Üç boyutlu modelleme araçlarını kullanır.\nç) Oluşturduğu üç boyutlu tasarımı görsel tasarım ilkeleri açısından değerlendirir."},{"w":28,"start":"2027-04-19","end":"2027-04-23","date":"19–23 Nisan 2027","outcome":"DS.2.6.1. Dijital tasarım sürecinde üç boyutlu animasyon geliştirme araçlarından yararlanabilme","process":"a) Üç boyutlu modelleme araçlarını tanır.\nb) Üç boyutlu modelleme araçlarını belirler.\nc) Üç boyutlu modelleme araçlarını kullanır.\nç) Oluşturduğu üç boyutlu tasarımı görsel tasarım ilkeleri açısından değerlendirir."},{"w":29,"start":"2027-04-26","end":"2027-04-30","date":"26–30 Nisan 2027","outcome":"DS.2.6.1. Dijital tasarım sürecinde üç boyutlu animasyon geliştirme araçlarından yararlanabilme","process":"a) Üç boyutlu modelleme araçlarını tanır.\nb) Üç boyutlu modelleme araçlarını belirler.\nc) Üç boyutlu modelleme araçlarını kullanır.\nç) Oluşturduğu üç boyutlu tasarımı görsel tasarım ilkeleri açısından değerlendirir."},{"w":30,"start":"2027-05-03","end":"2027-05-07","date":"3–7 Mayıs 2027","outcome":"DS.2.6.2. Animasyon geliştirme sürecinde üç boyutlu modelleme araçlarından yararlanabilme","process":"a) Animasyon geliştirme sürecinde kullanılan üç boyutlu modelleme araçlarını tanır.\nb) Animasyon geliştirme sürecine uygun üç boyutlu modelleme araçlarını belirler.\nc) Animasyon geliştirme için belirlenen üç boyutlu modelleme araçlarını kullanır.\nç) Animasyon geliştirmede kullanılan üç boyutlu modelleme araçlarını değerlendirir."},{"w":31,"start":"2027-05-10","end":"2027-05-14","date":"10–14 Mayıs 2027","outcome":"DS.2.6.2. Animasyon geliştirme sürecinde üç boyutlu modelleme araçlarından yararlanabilme","process":"a) Animasyon geliştirme sürecinde kullanılan üç boyutlu modelleme araçlarını tanır.\nb) Animasyon geliştirme sürecine uygun üç boyutlu modelleme araçlarını belirler.\nc) Animasyon geliştirme için belirlenen üç boyutlu modelleme araçlarını kullanır.\nç) Animasyon geliştirmede kullanılan üç boyutlu modelleme araçlarını değerlendirir."},{"w":32,"start":"2027-05-20","end":"2027-05-21","date":"20–21 Mayıs 2027","outcome":"DS.2.6.2. Animasyon geliştirme sürecinde üç boyutlu modelleme araçlarından yararlanabilme","process":"a) Animasyon geliştirme sürecinde kullanılan üç boyutlu modelleme araçlarını tanır.\nb) Animasyon geliştirme sürecine uygun üç boyutlu modelleme araçlarını belirler.\nc) Animasyon geliştirme için belirlenen üç boyutlu modelleme araçlarını kullanır.\nç) Animasyon geliştirmede kullanılan üç boyutlu modelleme araçlarını değerlendirir."},{"w":33,"start":"2027-05-24","end":"2027-05-28","date":"24–28 Mayıs 2027","outcome":"DS.2.6.2. Animasyon geliştirme sürecinde üç boyutlu modelleme araçlarından yararlanabilme","process":"a) Animasyon geliştirme sürecinde kullanılan üç boyutlu modelleme araçlarını tanır.\nb) Animasyon geliştirme sürecine uygun üç boyutlu modelleme araçlarını belirler.\nc) Animasyon geliştirme için belirlenen üç boyutlu modelleme araçlarını kullanır.\nç) Animasyon geliştirmede kullanılan üç boyutlu modelleme araçlarını değerlendirir."},{"w":34,"start":"2027-05-31","end":"2027-06-04","date":"31 Mayıs–4 Haziran 2027","outcome":"DS.2.6.2. Animasyon geliştirme sürecinde üç boyutlu modelleme araçlarından yararlanabilme","process":"a) Animasyon geliştirme sürecinde kullanılan üç boyutlu modelleme araçlarını tanır.\nb) Animasyon geliştirme sürecine uygun üç boyutlu modelleme araçlarını belirler.\nc) Animasyon geliştirme için belirlenen üç boyutlu modelleme araçlarını kullanır.\nç) Animasyon geliştirmede kullanılan üç boyutlu modelleme araçlarını değerlendirir."},{"w":35,"start":"2027-06-07","end":"2027-06-11","date":"7–11 Haziran 2027","outcome":"OKUL TEMELLİ PLANLAMA","process":"Okul temelli planlama, uygulama ve paylaşım çalışmaları yapılır."},{"w":36,"start":"2027-06-14","end":"2027-06-18","date":"14–18 Haziran 2027","outcome":"OKUL TEMELLİ PLANLAMA","process":"Okul temelli planlama, uygulama ve paylaşım çalışmaları yapılır."},{"w":37,"start":"2027-06-21","end":"2027-06-25","date":"21–25 Haziran 2027","outcome":"OKUL TEMELLİ PLANLAMA","process":"Okul temelli planlama, uygulama ve paylaşım çalışmaları yapılır."}],"5_rob":[{"w":1,"start":"2026-09-14","end":"2026-09-18","date":"14–18 Eylül 2026","outcome":"RK1.1.1. Robotik sistemlere ilişkin temel kavramları sınıflandırabilme","process":"a) Robotik sistemlere ilişkin temel kavramları belirler.\nb) Robotik sistemlere ilişkin temel kavramları günlük hayat ile ilişkilendirir.\nc) Robotik sistemlere ilişkin temel kavramları kullanım alanlarına göre gruplandırır."},{"w":2,"start":"2026-09-21","end":"2026-09-25","date":"21–25 Eylül 2026","outcome":"RK1.1.2. Robotik kodlamaya ilişkin etik ve güvenlik-gizlilik önlemlerini yönetebilme","process":"a) Robotik kodlamada etik ve güvenlik-gizlilik risklerini belirler.\nb) Robotik kodlamada etik ve güvenlik-gizlilik önlemlerini belirler.\nc) Robotik kodlamada etik ilkelerin ve bilgi güvenliğinin-gizliliğinin temel bileşenlerini ayırt eder.\nç) Robotik kodlama uygulamalarını etik ilkeler ile güvenlik-gizlilik açısından değerlendirir."},{"w":3,"start":"2026-09-28","end":"2026-10-02","date":"28 Eylül–2 Ekim 2026","outcome":"RK1.1.3. Robotik sistemlerde algoritmik düşünebilme","process":"a) Robotik sistemlerle çözülebilecek günlük hayat problemi belirler.\nb) Problemin girdi çıktılarını belirler.\nc) Problemin çözümüne ilişkin işlem adımlarını listeler.\nç) İşlem adımlarını akış şeması ile gösterir."},{"w":4,"start":"2026-10-05","end":"2026-10-09","date":"5–9 Ekim 2026","outcome":"RK1.1.4. Robotik sistemlerde algoritmayı test edebilme","process":"a) Robotik sistemlerde geliştirdiği algoritmayı örnek girdilerle test eder.\nb) Algoritmadaki hataları ayıklayarak kullanıma hazır hâle getirir."},{"w":5,"start":"2026-10-12","end":"2026-10-16","date":"12–16 Ekim 2026","outcome":"OKUL TEMELLİ PLAN — Codeweek 2026","process":"Yerli ve millî teknolojiler temasıyla kodlama kartları ve robotik problem çözme etkinlikleri yapılır."},{"w":6,"start":"2026-10-19","end":"2026-10-23","date":"19–23 Ekim 2026","outcome":"RK1.2.1. Robotik sistemlerde çevrim içi blok tabanlı yazılım geliştirme ortamını hazırlayabilme","process":"a) Robotik sistemlerde çevrim içi blok tabanlı yazılım geliştirme ortamlarını tanır."},{"w":7,"start":"2026-10-26","end":"2026-10-30","date":"26–30 Ekim 2026","outcome":"RK1.2.1. Robotik sistemlerde çevrim içi blok tabanlı yazılım geliştirme ortamını hazırlayabilme","process":"b) Robotik sistemlerde çevrim içi blok tabanlı yazılım geliştirme ortamını belirler."},{"w":8,"start":"2026-11-02","end":"2026-11-06","date":"2–6 Kasım 2026","outcome":"RK1.2.1. Robotik sistemlerde çevrim içi blok tabanlı yazılım geliştirme ortamını hazırlayabilme","process":"c) Robotik sistemlerde çevrim içi blok tabanlı yazılım geliştirme ortamını düzenler."},{"w":9,"start":"2026-11-09","end":"2026-11-13","date":"9–13 Kasım 2026","outcome":"RK1.2.2. Robotik sistemlerde çevrim içi yazılım geliştirme sürecinde kullanılan bileşenlerden yararlanabilme","process":"a) Robotik sistemlerde çevrim içi yazılım geliştirme süreci bileşenlerini tanımlar."},{"w":10,"start":"2026-11-23","end":"2026-11-27","date":"23–27 Kasım 2026","outcome":"RK1.2.2. Robotik sistemlerde çevrim içi yazılım geliştirme sürecinde kullanılan bileşenlerden yararlanabilme","process":"b) Robotik sistemlerde çevrim içi yazılım geliştirme süreci bileşenlerini kullanır."},{"w":11,"start":"2026-11-30","end":"2026-12-04","date":"30 Kasım–4 Aralık 2026","outcome":"RK1.2.2. Robotik sistemlerde çevrim içi yazılım geliştirme sürecinde kullanılan bileşenlerden yararlanabilme","process":"b) Robotik sistemlerde çevrim içi yazılım geliştirme süreci bileşenlerini kullanır."},{"w":12,"start":"2026-12-07","end":"2026-12-11","date":"7–11 Aralık 2026","outcome":"RK1.2.2. Robotik sistemlerde çevrim içi yazılım geliştirme sürecinde kullanılan bileşenlerden yararlanabilme","process":"b) Robotik sistemlerde çevrim içi yazılım geliştirme süreci bileşenlerini kullanır."},{"w":13,"start":"2026-12-14","end":"2026-12-18","date":"14–18 Aralık 2026","outcome":"RK1.2.2. Robotik sistemlerde çevrim içi yazılım geliştirme sürecinde kullanılan bileşenlerden yararlanabilme","process":"c) Robotik sistemlerde çevrim içi yazılım geliştirme süreci bileşenlerini değerlendirir."},{"w":14,"start":"2026-12-21","end":"2026-12-25","date":"21–25 Aralık 2026","outcome":"RK1.3.1. Çevrim içi benzetim araçları kullanarak robotik devre modeli geliştirebilme","process":"a) Çevrim içi benzetim araçlarını kullanarak yapılacak robotik devre modeli için gerçek hayat problemini belirler."},{"w":15,"start":"2026-12-28","end":"2027-01-01","date":"28 Aralık 2026–1 Ocak 2027","outcome":"RK1.3.1. Çevrim içi benzetim araçları kullanarak robotik devre modeli geliştirebilme","process":"b) Çevrim içi benzetim araçlarını kullanarak problem çözümü için robotik devre modeli oluşturur."},{"w":16,"start":"2027-01-04","end":"2027-01-08","date":"4–8 Ocak 2027","outcome":"RK1.3.1. Çevrim içi benzetim araçları kullanarak robotik devre modeli geliştirebilme","process":"c) Çevrim içi benzetim araçlarını kullanarak geliştirilen robotik devre modelini uygular.\nç) Robotik devre modelinin süreç ve sonuçlarını değerlendirir."},{"w":17,"start":"2027-01-11","end":"2027-01-15","date":"11–15 Ocak 2027","outcome":"RK1.3.2. Donanım bileşenlerini kullanarak robotik devre modeli geliştirebilme","process":"a) Donanım bileşenlerini kullanarak yapılacak robotik devre modeli için gerçek hayat problemini belirler."},{"w":18,"start":"2027-01-18","end":"2027-01-22","date":"18–22 Ocak 2027","outcome":"DÖNEM SONU ETKİNLİK HAFTASI — Dönem sonu değerlendirme ve paylaşım","process":"Dönem boyunca geliştirilen algoritma ve devre modelleri paylaşılır; öğrenme süreci değerlendirilir."},{"w":19,"start":"2027-02-08","end":"2027-02-12","date":"8–12 Şubat 2027","outcome":"RK1.3.2. Donanım bileşenlerini kullanarak robotik devre modeli geliştirebilme","process":"b) Belirlenen problemin çözümü için donanım bileşenlerini kullanarak robotik devre modeli oluşturur."},{"w":20,"start":"2027-02-15","end":"2027-02-19","date":"15–19 Şubat 2027","outcome":"RK1.3.2. Donanım bileşenlerini kullanarak robotik devre modeli geliştirebilme","process":"c) Donanım bileşenlerini kullanarak geliştirilen robotik devre modelini uygular.\nç) Donanım bileşenlerini kullanarak geliştirilen robotik devre modelinin süreç ve sonuçlarını değerlendirir."},{"w":21,"start":"2027-02-22","end":"2027-02-26","date":"22–26 Şubat 2027","outcome":"RK1.3.3. Çevrim içi blok tabanlı yazılım geliştirme ortamında robotik programlama sürecini yönetebilme","process":"a) Çevrim içi blok tabanlı yazılım geliştirme ortamında robotik programlama sürecini planlar.\nb) Çevrim içi blok tabanlı yazılım geliştirme ortamında robotik programı tasarlar."},{"w":22,"start":"2027-03-01","end":"2027-03-05","date":"1–5 Mart 2027","outcome":"RK1.3.3. Çevrim içi blok tabanlı yazılım geliştirme ortamında robotik programlama sürecini yönetebilme","process":"c) Çevrim içi blok tabanlı yazılım geliştirme ortamında robotik programı oluşturur."},{"w":23,"start":"2027-03-15","end":"2027-03-19","date":"15–19 Mart 2027","outcome":"RK1.3.3. Çevrim içi blok tabanlı yazılım geliştirme ortamında robotik programlama sürecini yönetebilme","process":"ç) Çevrim içi blok tabanlı yazılım geliştirme ortamında oluşturulan robotik programı değerlendirir."},{"w":24,"start":"2027-03-22","end":"2027-03-26","date":"22–26 Mart 2027","outcome":"RK1.3.4. Çevrim içi blok tabanlı yazılım geliştirme ortamında oluşturulan robotik programı test edebilme","process":"a) Çevrim içi blok tabanlı ortamda geliştirdiği robotik programı test eder."},{"w":25,"start":"2027-03-29","end":"2027-04-02","date":"29 Mart–2 Nisan 2027","outcome":"RK1.3.4. Çevrim içi blok tabanlı yazılım geliştirme ortamında oluşturulan robotik programı test edebilme","process":"b) Çevrim içi blok tabanlı ortamda geliştirdiği robotik programı hataları ayıklayarak kullanıma hazır hâle getirir."},{"w":26,"start":"2027-04-05","end":"2027-04-09","date":"5–9 Nisan 2027","outcome":"RK1.4.1. Yazılım geliştirme sürecinde robotik sistemler ile entegre temel düzey bir ürün geliştirebilme","process":"a) Robotik sistemler ile entegre temel düzey bir ürün için gereksinimleri belirler."},{"w":27,"start":"2027-04-12","end":"2027-04-16","date":"12–16 Nisan 2027","outcome":"RK1.4.1. Yazılım geliştirme sürecinde robotik sistemler ile entegre temel düzey bir ürün geliştirebilme","process":"b) Robotik sistemler ile entegre temel düzey bir ürün için kullanılacak araç gereçleri seçer."},{"w":28,"start":"2027-04-19","end":"2027-04-23","date":"19–23 Nisan 2027","outcome":"RK1.4.1. Yazılım geliştirme sürecinde robotik sistemler ile entegre temel düzey bir ürün geliştirebilme","process":"c) Robotik sistemler ile entegre temel düzey bir ürünü oluşturur."},{"w":29,"start":"2027-04-26","end":"2027-04-30","date":"26–30 Nisan 2027","outcome":"RK1.4.1. Yazılım geliştirme sürecinde robotik sistemler ile entegre temel düzey bir ürün geliştirebilme","process":"ç) Robotik sistemler ile entegre temel düzey bir ürünü belirlenen ölçütleri karşılayacak şekilde çalışır hâle getirir."},{"w":30,"start":"2027-05-03","end":"2027-05-07","date":"3–7 Mayıs 2027","outcome":"OKUL TEMELLİ PLAN — Bilişim Haftası","process":"Robotik prototipler ve devre modelleri paylaşılır; güvenli ve sorumlu teknoloji kullanımı üzerine etkinlikler yapılır."},{"w":31,"start":"2027-05-10","end":"2027-05-14","date":"10–14 Mayıs 2027","outcome":"RK1.4.1. Yazılım geliştirme sürecinde robotik sistemler ile entegre temel düzey bir ürün geliştirebilme","process":"a) Robotik sistemler ile entegre temel düzey bir ürün için gereksinimleri belirler."},{"w":32,"start":"2027-05-20","end":"2027-05-21","date":"20–21 Mayıs 2027","outcome":"RK1.4.1. Yazılım geliştirme sürecinde robotik sistemler ile entegre temel düzey bir ürün geliştirebilme","process":"b) Robotik sistemler ile entegre temel düzey bir ürün için kullanılacak araç gereçleri seçer."},{"w":33,"start":"2027-05-24","end":"2027-05-28","date":"24–28 Mayıs 2027","outcome":"RK1.4.1. Yazılım geliştirme sürecinde robotik sistemler ile entegre temel düzey bir ürün geliştirebilme","process":"c) Robotik sistemler ile entegre temel düzey bir ürünü oluşturur."},{"w":34,"start":"2027-05-31","end":"2027-06-04","date":"31 Mayıs–4 Haziran 2027","outcome":"RK1.4.1. Yazılım geliştirme sürecinde robotik sistemler ile entegre temel düzey bir ürün geliştirebilme","process":"c) Robotik sistemler ile entegre temel düzey bir ürünü oluşturur."},{"w":35,"start":"2027-06-07","end":"2027-06-11","date":"7–11 Haziran 2027","outcome":"RK1.4.1. Yazılım geliştirme sürecinde robotik sistemler ile entegre temel düzey bir ürün geliştirebilme","process":"ç) Robotik sistemler ile entegre temel düzey bir ürünü belirlenen ölçütleri karşılayacak şekilde çalışır hâle getirir."},{"w":36,"start":"2027-06-14","end":"2027-06-18","date":"14–18 Haziran 2027","outcome":"RK1.4.1. Yazılım geliştirme sürecinde robotik sistemler ile entegre temel düzey bir ürün geliştirebilme","process":"ç) Robotik sistemler ile entegre temel düzey bir ürünü belirlenen ölçütleri karşılayacak şekilde çalışır hâle getirir."},{"w":37,"start":"2027-06-21","end":"2027-06-25","date":"21–25 Haziran 2027","outcome":"RK1.4.1. Yazılım geliştirme sürecinde robotik sistemler ile entegre temel düzey bir ürün geliştirebilme","process":"ç) Robotik sistemler ile entegre temel düzey bir ürünü belirlenen ölçütleri karşılayacak şekilde çalışır hâle getirir."}]},"activities":{"5_bty":{"lab":{"1":{"title":"BT Zaman Kapsülü & Laboratuvar Kuralları","desc":"Tanışma, lab kuralları ve bilgisayar açma-kapama. Ekranda geçmişten günümüze BT cihazlarını (daktilo→laptop, telgraf→akıllı telefon) eşleştirme oyunu."},"2":{"title":"BT Alanları Gruplama & Dijital Sağlık Posteri","desc":"Sağlık, eğitim, ulaşım ve güvenlik alanındaki BT araçlarını tabloya yerleştirme; ekran süresi ve doğru oturuş için kısa kural listesi oluşturma."},"3":{"title":"Dijital Ayak İzi Dedektifi","desc":"Örnek profillerdeki dijital izleri tarayıcı/çalışma sayfasında inceleme; e-Devlet, EBA ve e-Nabız gibi dijital vatandaşlık uygulamalarını sınıflandırma."},"4":{"title":"Yapay Zekâ mı, İnsan mı?","desc":"Sesli asistan, öneri sistemi ve çeviri araçlarını PC'de test ederek 'akıllı' ve 'sıradan' yazılım farkını keşfetme; merak edilen 3 YZ sorusu yazma."},"5":{"title":"Codeweek 2026: Yerli Teknoloji Kodlama Görevi","desc":"Code.org / Scratch üzerinde yerli ve millî teknoloji temalı (TOGG, Kızılelma vb.) blok kodlama parkuru tamamlama ve katılım sertifikası alma."},"6":{"title":"Donanım Avı: Kasa İçi & Çevre Birimleri","desc":"Masadaki PC'nin giriş/çıkış/depolama birimlerini inceleme; ekranda etkileşimli kasa toplama etkinliğiyle donanım parçalarını eşleştirme."},"7":{"title":"İşletim Sistemi mi, Uygulama mı?","desc":"Bilgisayarda yüklü yazılımları inceleyip sistem yazılımı ve uygulama yazılımı olarak ayırma; dosya uzantılarıyla (.docx, .jpg, .mp3) program eşleştirme."},"8":{"title":"Masaüstü Temizliği: Klasör Ağacı Görevi","desc":"Masaüstünde '5A_AdSoyad' ana klasörü altında Dersler/Görseller/Projeler alt klasörlerini açma; dağınık örnek dosyaları taşıma, kopyalama ve yeniden adlandırma."},"9":{"title":"Vektörel Çizim: Method Draw / LibreOffice Draw","desc":"Piksel ve vektör farkını inceleme; temel şekiller, renk dolgu ve katman sırasını kullanarak dijital rozet veya sevimli karakter tasarlama."},"10":{"title":"3 Karelik Dijital Mini Karikatür","desc":"Önce kısa 3 sahnelik senaryo kurgulama, ardından görsel düzenleme aracında arka plan, karakter ve konuşma balonlarıyla görsel ürünü dışa aktarma (.png)."},"11":{"title":"Dağınık Metni Kurtar (Kelime İşlemci)","desc":"LibreOffice Writer/Word'de hazır düz metni açma; başlık stili, yazı tipi, renk, hizalama, madde işareti ve sayfa kenarlığı uygulayarak biçimlendirme."},"12":{"title":"Tablolu Bilgi Kartı / Hayali Okul Programı","desc":"Kelime işlemcide görsel ekleme, metin kaydırma ve 2–3 sütunlu tablo kullanarak tek sayfalık 'Süper Kahraman Kartı' veya 'Haftalık Program' belgesi üretme."},"13":{"title":"İlk Sunumum: Slayt Düzeni & Tema Seçimi","desc":"LibreOffice Impress/PowerPoint arayüzünü tanıma; 3 slaytlık 'Benim Favori Teknolojim' taslağına tutarlı tema, başlık ve görsel yerleştirme."},"14":{"title":"Etkileşimli 5 Slaytlık Mini Sunum","desc":"Önceki sunuma geçiş efekti, kontrollü animasyon ve kaynakça slaytı ekleme; 'okunabilirlik ve kontrast' kontrol listesiyle arkadaşının sunumunu değerlendirme."},"15":{"title":"Lab Ağı Haritası: Modemden PC'ye","desc":"Laboratuvardaki Ethernet kablosu, switch ve erişim noktasını gözlemleme; IP/ağ bağlantısı kontrolü yaparak basit okul ağı şemasını dijital çizme."},"16":{"title":"Kablolu vs. Kablosuz Ağ Kıyaslama Görevi","desc":"LAN, MAN, WAN türlerini ve Wi-Fi, Bluetooth, Ethernet, 5G yöntemlerini hız/mesafe/kullanım senaryosuna göre etkileşimli eşleştirme tablosunda gruplama."},"17":{"title":"İnternette Doğru Bilgi Avı (Arama Operatörleri)","desc":"Tırnak işareti, site:gov.tr ve site:edu.tr kullanarak verilen 5 soruyu yanıtlama; iki farklı web sitesinin güvenilirliğini karşılaştırma."},"18":{"title":"1. Dönem Dijital Portfolyo Sergisi","desc":"Öğrencilerin 1. dönem ürettiği çizim, metin ve sunum dosyalarını klasörde düzenleyip ekranda sergilemesi ve dönem öz değerlendirmesi."},"19":{"title":"Bilişim Etiği Senaryo Atölyesi","desc":"Siber zorbalık, izinsiz fotoğraf paylaşımı ve kaynak göstermeden kopyalama senaryolarını inceleyip PC'de 'Sınıf Dijital Etik Sözleşmesi' hazırlama."},"20":{"title":"Kırılamaz Parola Laboratuvarı","desc":"Zayıf/güçlü şifre test aracıyla parola denemeleri yapma; oltalama (phishing) e-postası tuzaklarını işaretleyip 2FA mantığını kavrama."},"21":{"title":"Yapay Zekâ Girdi–İşlem–Çıktı Deneyi","desc":"Quick, Draw! veya AutoDraw üzerinde YZ'nin çizimleri nasıl tahmin ettiğini test etme; veri–algoritma–çıktı bileşenlerini şemada eşleştirme."},"22":{"title":"YZ Alt Dalları Haritası","desc":"Görüntü işleme, doğal dil işleme, ses tanıma ve robotik örneklerini tarayıcıda inceleyip kullanım alanlarına göre 4 gruba ayırma."},"23":{"title":"Sahte Görsel (Deepfake) ve YZ Risk Avı","desc":"Gerçek ve YZ üretimi görselleri/metinleri karşılaştırma; kişisel verilerin sohbet botlarına neden yazılmaması gerektiğini örneklerle listeleme."},"24":{"title":"YZ Güvenli Kullanım Rehberi","desc":"YZ kullanırken doğrulama, telif ve gizlilik ilkelerini içeren 5 maddelik dijital uyarı kartı tasarlama ve arkadaşlarıyla paylaşma."},"25":{"title":"Günlük Problem Analizi: Girdi–Çıktı Tablosu","desc":"Okula hazırlanma veya çay demleme gibi günlük bir problemi seçip girdi, işlem ve çıktıları dijital çalışma sayfasına yazma."},"26":{"title":"Adım Adım Algoritma Yazma (Robot Yönet)","desc":"Labirentteki bir karakteri hedefe ulaştırmak için sıralı ve net komut adımları yazma; eksik adım bırakıldığında ne olduğunu test etme."},"27":{"title":"Akış Şeması Çizimi (Draw / Diagrams)","desc":"Başla/Bitir, İşlem ve Karar (Evet/Hayır) sembollerini kullanarak 'Sınavdan Geçti mi?' veya 'Hava Yağmurlu mu?' akış şemasını bilgisayarda çizme."},"28":{"title":"Hatalı Algoritmayı Test Etme","desc":"Verilen bozuk algoritma ve akış şemalarını farklı örnek girdilerle adım adım çalıştırıp mantık/sıra hatalarını bulma."},"29":{"title":"Hata Ayıklama (Bug Avcısı) Görevi","desc":"Kod/algoritma bulmacalarındaki 5 farklı hatayı (eksik tekrar, yanlış yön, ters koşul) ayıklayarak çalışan son hâline getirme."},"30":{"title":"Bilişim Haftası: Güvenli İnternet Afişi","desc":"Okul içi Bilişim Haftası sergisi için seçtikleri bir dijital güvenlik veya teknoloji temasını afiş/sunum olarak hazırlayıp paylaşma."},"31":{"title":"Scratch Arayüzü: Sahne, Kukla ve Bloklar","desc":"Scratch ortamında sahne koordinatlarını (x, y), kukla kostümlerini ve hareket/görünüm/olay bloklarını deneyerek kısa tanışma animasyonu yapma."},"32":{"title":"Scratch Oyun Tasarım Planı (Storyboard)","desc":"Geliştireceği mini oyun (elma toplama veya labirent) için karakter, hedef, puan kuralı ve sahne taslağını planlama formuna dökme."},"33":{"title":"Scratch Atölyesi 1: Hareket ve Kontrol","desc":"Planlanan oyunda klavye/fare ile karakter kontrolünü ve sürekli/tekrarla döngülerini kodlama."},"34":{"title":"Scratch Atölyesi 2: Koşul ve Puan Sistemi","desc":"Eğer-ise bloklarıyla çarpışma/toplama algılama, 'Puan' ve 'Can' değişkenlerini ekleyip oyunu işlevsel hâle getirme."},"35":{"title":"Scratch Atölyesi 3: Ses, Dekor ve Seviye","desc":"Kazandın/Kaybettin dekorları, ses efektleri ve 2. seviye zorluk artışı ekleyerek projeyi zenginleştirme."},"36":{"title":"Akran Testi & Oyun Değerlendirme","desc":"Öğrencilerin yan bilgisayardaki arkadaşının oyununu oynayıp hata/iyileştirme notu bırakması ve son rötuşları yapması."},"37":{"title":"Yıl Sonu Kodlama Şenliği & Proje Sunumu","desc":"Tamamlanan Scratch projelerinin akıllı tahtada/labda sergilenmesi, yıl sonu değerlendirme ve geri bildirim."}},"tahta":{"1":{"title":"Tahtada BT Zaman Tüneli & Tanışma","desc":"Akıllı tahtada geçmiş-günümüz teknoloji kartlarını eşleştirme yarışması; günlük yaşamda kullandığımız BT araçlarını tahtada zihin haritasına dökme."},"2":{"title":"BT Etki Terazisi (Olumlu / Olumsuz)","desc":"Sınıfı gruplara ayırıp eğitim, sağlık ve iletişimde BT'nin faydalarını ve dijital sağlık risklerini tahtada 'Terazi' tablosuna yerleştirme."},"3":{"title":"Dijital Ayak İzi Panosu (Grup Oyunu)","desc":"Akıllı tahtada açılan sahte sosyal medya profilinden ipuçları çıkarma; e-Devlet/EBA/e-Nabız kartlarını kullanım alanlarıyla eşleştirme."},"4":{"title":"YZ Dedektifi: Akıllı mı, Programlı mı?","desc":"Akıllı tahtada 10 günlük teknoloji örneğini (otomatik kapı, navigasyon, sohbet botu) sınıfça oylayarak YZ olanları ayırma ve merak soruları üretme."},"5":{"title":"Codeweek 2026: Bilgisayarsız (Unplugged) Kodlama","desc":"Kareli zemin/tahta üzerinde yerli teknoloji temalı ok kartlarıyla (↑ ↓ → ←) sınıf içi canlı robot yönlendirme yarışması."},"6":{"title":"Donanım Kartları: Giriş–İşlem–Çıkış","desc":"Akıllı tahtada interaktif kasa açma görseli üzerinde donanım parçalarını tanıma; gruplarla donanım kartlarını giriş/çıkış/depolama kutularına ayırma."},"7":{"title":"Donanım + Yazılım Eşleştirme Yarışı","desc":"İnsan bedeni (donanım) ve beyin/düşünce (yazılım) analojisi; akıllı tahtada dosya uzantısı ve yazılım türü eşleştirme oyunu."},"8":{"title":"Kâğıt Klasör Ağacı: Dağınık Masayı Topla","desc":"Tahtada karışık 15 dosya simgesini sınıfça mantıklı klasörlere sürükleyip bırakma; defterde kendi okul klasör ağacını çizme."},"9":{"title":"Piksel vs. Vektör: Kareli Kâğıt Çizimi","desc":"Akıllı tahtada piksel yakınlaştırma demosu; öğrencilerin kareli kâğıtta 8×8 piksel ikonu tasarlayıp vektör şekillerle farkını tartışması."},"10":{"title":"3 Karelik Görsel Hikâye Taslağı","desc":"Çalışma kâğıdında 3 sahnelik dijital ürün hikâyesi kurgulama; seçilen 2 taslağın akıllı tahtada görsel düzenleme aracıyla canlı uygulanması."},"11":{"title":"Tahtada 'Dağınık Metni Kurtar' İstasyonu","desc":"Akıllı tahtada LibreOffice Writer'da bozuk bir metni sırayla öğrencilerin tahtaya kalkıp biçimlendirmesi (başlık, renk, hizalama, madde işareti)."},"12":{"title":"Kâğıt Üzerinde Belge & Tablo Tasarımı","desc":"Örnek kötü/iyi belgeleri tahtada karşılaştırma; öğrencilerin defterde 1 sayfalık tablolu bilgi kartı planlayıp akıllı tahtada örnek uygulama yapması."},"13":{"title":"İyi Sunum / Kötü Sunum Eleştirisi","desc":"Akıllı tahtada metin dolu bozuk bir slayt ile sade bir slaytı kıyaslama; iyi sunumun 5 altın kuralını çıkarıp 3 slaytlık kağıt taslak hazırlama."},"14":{"title":"Sınıfça Canlı Sunum Oluşturma","desc":"Grupların hazırladığı 4 slaytlık kâğıt taslaklardan seçilen konuyu akıllı tahtada birlikte Impress/PowerPoint'e aktarıp sunum ölçütleriyle puanlama."},"15":{"title":"Sınıf İçi Canlı Paket Gönderme Ağı","desc":"Öğrencilerin istemci, yönlendirici (router) ve sunucu rolüne girerek kâğıt veri paketlerini sınıfta elden ele iletmesi; ağ bileşenlerini tahtada çizme."},"16":{"title":"Bağlantı Yöntemi Seçim Oyunu","desc":"Akıllı tahtada 8 senaryo (kulaklık, okul labı, şehirlerarası, cep interneti) için Bluetooth/Wi-Fi/Ethernet/LAN/WAN eşleştirme yarışması."},"17":{"title":"Arama Operatörü Dedektifliği (Canlı Tahta)","desc":"Akıllı tahtada Google üzerinde tırnak işareti ve site: operatörleriyle canlı arama denemeleri; 'Gerçek Haber mi, Uydurma mı?' sınıf oylaması."},"18":{"title":"1. Dönem Bilgi Yarışması & Ürün Paylaşımı","desc":"1. dönem konularını kapsayan akıllı tahta bilgi yarışması (takım puanlamalı) ve dönem öz değerlendirme etkinliği."},"19":{"title":"Etik Mahkemesi: Sen Olsan Ne Yapardın?","desc":"5 farklı bilişim etiği ikilemini (kopya ödev, izinsiz fotoğraf, kırıcı yorum) grupça tartışıp gerekçeli karar verme."},"20":{"title":"Şifre Kırma & Oltalama Tuzağı Oyunu","desc":"Akıllı tahtada örnek SMS/e-posta tuzaklarını bulma; grupların güçlü parola stratejisi (cümle kısaltma) geliştirip güvenlik kontrol listesi yapması."},"21":{"title":"Tahtada Canlı Quick, Draw! & YZ Bileşenleri","desc":"Öğrencilerin sırayla akıllı tahtada çizim yapıp YZ'ye tahmin ettirmesi; veri–model–tahmin döngüsünü somutlaştırma."},"22":{"title":"YZ Alt Dalları İstasyon Eşleştirmesi","desc":"Görüntü, ses, dil ve robotik YZ kartlarını tahtadaki 4 kategoriye yerleştirme; okulda YZ ile çözülebilecek 1 problem fikri üretme."},"23":{"title":"Gerçek mi, Yapay Zekâ mı? (Tahta Yarışması)","desc":"Akıllı tahtada gerçek ve YZ üretimi görselleri/haberleri ayırt etme yarışması; kişisel veri gizliliği risklerini listeleme."},"24":{"title":"Sınıf YZ Güvenlik Kuralları Poster Tasarımı","desc":"Grupların A4 kâğıda 'Yapay Zekâ Kullanırken 5 Altın Kural' posteri hazırlayıp sınıf panosunda sergilemesi."},"25":{"title":"Girdi–İşlem–Çıktı Kutusu (Günlük Yaşam)","desc":"Tost makinesi, otomat ve okul zili örnekleriyle girdi-çıktı çözümlemesi; grupların kendi günlük problemini belirleyip tablo doldurması."},"26":{"title":"Öğretmeni/Arkadaşını Programla (Robot Oyunu)","desc":"Bir öğrencinin 'robot' olup sadece arkadaşlarının verdiği kesin komutlarla sınıfta hedefe yürümesi; belirsiz komutların nasıl hata verdiğini görme."},"27":{"title":"Akış Şeması Kartlarını Dizme","desc":"Tahtada ve çalışma kâğıdında Başla/İşlem/Karar/Bitir şekillerini kullanarak 'Ödev Kontrolü' akış şemasını oluşturma."},"28":{"title":"Bozuk Tarifi Bul: Algoritma Testi","desc":"Tahtada verilen 4 hatalı akış şemasını farklı sayılar/durumlarla adım adım izleyerek nerede sonsuz döngü veya yanlış sonuç çıktığını bulma."},"29":{"title":"Hata Ayıklama Yarışması (Bug Avı)","desc":"Grupların hatalı algoritma kartlarındaki 5 mantık hatasını kırmızı kalemle düzeltip tahtada diğer gruplarla karşılaştırması."},"30":{"title":"Bilişim Haftası: Teknoloji ve Güvenlik Panosu","desc":"Bilişim Haftası'na özel takım bilgi yarışması ve sınıf içi güvenli internet mesaj kartlarının hazırlanıp paylaşılması."},"31":{"title":"Tahtada Scratch Tanıma & Kâğıt Kod Blokları","desc":"Akıllı tahtada Scratch sahnesi ve x-y koordinat oyununu oynama; renk kodlu kâğıt bloklarla (olay/hareket/görünüm) kısa diyalog dizme."},"32":{"title":"Oyun Tasarım Stüdyosu (Grup Planı)","desc":"4'erli takımların kendi mini Scratch oyunu için karakter, hedef, puan ve sahne kurgusunu tasarım kâğıdında planlaması."},"33":{"title":"Ortak Sınıf Oyunu 1: Hareket & Döngü","desc":"Akıllı tahtada sınıfça seçilen oyun fikrinin hareket ve döngü bloklarını sırayla öğrencilerin tahtada birleştirerek kodlaması."},"34":{"title":"Ortak Sınıf Oyunu 2: Koşul & Puanlama","desc":"Akıllı tahtadaki ortak projeye 'eğer değdiyse' koşulu ve puan değişkenini ekleyip sınıfça test ederek hata ayıklama."},"35":{"title":"Ortak Sınıf Oyunu 3: Seviye & Ses Ekleme","desc":"Projeye ikinci sahne, ses efekti ve kazanma/kaybetme ekranı ekleyerek oyunu tamamlama."},"36":{"title":"Kod Okuma & Proje Değerlendirme Rubriği","desc":"Akıllı tahtada farklı Scratch kod bloklarının çıktısını tahmin etme ve hazırlanan oyunları ölçüt listesiyle puanlama."},"37":{"title":"Yıl Sonu Oyun Turnuvası & Değerlendirme","desc":"Sınıfça geliştirilen Scratch oyunlarının akıllı tahtada oynanması, yıl boyu öğrenilenlerin eğlenceli değerlendirmesi."}}},"6_bty":{"lab":{"1":{"title":"Yenilikçi Teknolojiler Keşif Tablosu","desc":"Nesnelerin İnterneti (IoT), AR/VR, giyilebilir teknoloji ve otonom araç örneklerini araştırıp kullanım alanlarına göre dijital Frayer modeli doldurma."},"2":{"title":"2040 Yılının Teknolojisi Senaryo Kartı","desc":"Teknolojinin dünü-bugününü inceleyip gelecekte sağlık, eğitim veya ulaşımda ortaya çıkabilecek bir yenilikçi teknoloji için kısa öngörü raporu yazma."},"3":{"title":"Tablolama Arayüzü: Hücre, Satır ve İlk Formül","desc":"LibreOffice Calc/Excel'de hücre adresi (A1, B5) pratiği; basit okul kantini fiyat listesi oluşturup TOPLA ve ORTALAMA formüllerini uygulama."},"4":{"title":"Sınıf Veri Analizi & Grafik Oluşturma","desc":"Sınıf içi mini anket verisini (favori spor/kitap/ekran süresi) tabloya girme; MİN/MAKS/ORTALAMA hesaplayıp sütun ve pasta grafiğe dönüştürme."},"5":{"title":"Codeweek 2026: Algoritmik Kodlama Maratonu","desc":"Yerli ve millî teknolojiler temasıyla Code.org / Scratch üzerinde döngü ve koşul tabanlı kodlama görevlerini tamamlama."},"6":{"title":"Audacity ile Ses Tanıma & Podcast Senaryosu","desc":"Ses dosyası formatlarını (.mp3, .wav) ve Audacity arayüzünü tanıma; 45 saniyelik 'Teknoloji Haber Bülteni' ses kurgusu metni hazırlama."},"7":{"title":"Mini Radyo Spotu / Podcast Üretimi","desc":"Audacity'de ses kaydı/hazır ses klibi kesme, gürültü azaltma, fon müziği ekleme (fade in/out) ve .mp3 olarak dışa aktarma."},"8":{"title":"Video Kurgu Arayüzü & Storyboard Planı","desc":"Shotcut/Clipchamp zaman çizelgesi (timeline), sahne kesme ve katman mantığını tanıma; 1 dakikalık tanıtım videosu için sahne planı oluşturma."},"9":{"title":"Kısa Bilgilendirici Video Kurgulama","desc":"Hazır telifsiz görsel/klip, geçiş efekti, başlık yazısı ve ses parçasıyla 30–60 saniyelik dijital ürün videosunu kurgulama."},"10":{"title":"Video Render & İnternet Arama Temelleri","desc":"Videoyu dışa aktarıp ölçütlere göre değerlendirme; ikinci saatte amacına uygun arama motoru seçimi ve doğru anahtar kelime pratiği."},"11":{"title":"İleri Arama Operatörleri & İletişim Araçları","desc":"site:, filetype:pdf, -kelime ve tırnak operatörleriyle 5 araştırma görevi çözme; eş zamanlı (görüntülü) ve eş zamansız (e-posta/forum) araçları gruplama."},"12":{"title":"Etkileşimli Web Aracı & Dijital Güvenlik","desc":"Ortak çevrim içi pano/anket aracıyla (Padlet/Mentimeter/Form) iş birliği yapma; etik ve hesap güvenliği kurallarını kontrol listesine dökme."},"13":{"title":"Telif Hakkı Dedektifi & Siber Güvenlik","desc":"Telifli ve telifsiz (Pixabay/Unsplash/Wikimedia) görselleri karşılaştırma; siber zorbalık ve zararlı yazılım senaryolarına karşı önlem planı hazırlama."},"14":{"title":"Creative Commons Lisansları & YZ'de Veri","desc":"CC-BY, CC-NC, CC-SA lisans simgelerini eşleştirme; ikinci saatte YZ sistemlerinin hangi veri türleriyle (metin, görsel, sayısal) beslendiğini inceleme."},"15":{"title":"Veri Kalitesi ve Önyargı Deneyi","desc":"Eksik veya yanlı veri setinin YZ kararını nasıl bozduğunu örnek veri tablosu/etkileşimli araçla test etme ve temiz veri kuralları çıkarma."},"16":{"title":"Yapay Zekâ Araçları Laboratuvarı","desc":"Metin, görsel veya ses tabanlı eğitim YZ araçlarını (çeviri, çizim tanıma, özetleme) belirli bir görevde kullanıp sonuçlarını eleştirel inceleme."},"17":{"title":"Teachable Machine ile İlk YZ Modeli","desc":"Google Teachable Machine üzerinde kamera/görsel örnekleriyle 2 sınıflı (örn. 'Kağıt vs. Plastik' veya 'Kitap vs. Kalem') basit sınıflandırma modeli eğitme."},"18":{"title":"1. Dönem Dijital Ürün Fuarı","desc":"Tablo, ses, video ve YZ modeli çalışmalarının klasörde derlenip sınıfta sunulması ve 1. dönem öz değerlendirmesi."},"19":{"title":"Gerçek Hayat Problemi İçin YZ Modeli","desc":"Okulda işe yarayacak bir sınıflandırma problemi seçip (atık ayrıştırma, el işareti tanıma) Teachable Machine modelini test edip doğruluğunu geliştirme."},"20":{"title":"Scratch İleri Bileşenler: Değişkenler","desc":"Değişken kavramını (Sayaç, Süre, Hız) gerçek örneklerle uygulama; Scratch'te zamanlayıcılı tıklama/toplama uygulaması kodlama."},"21":{"title":"Scratch İleri Bileşenler: Operatörler & Koşullar","desc":"Ve / Veya / Değil mantıksal operatörleri ve büyüktür/küçüktür karşılaştırmalarıyla çok aşamalı bilgi yarışması veya şifre kontrolü yazma."},"22":{"title":"Scratch İleri Bileşenler: Haber Salma & Klonlama","desc":"Kuklalar arası 'haber sal' iletişimi ve 'ikizini yarat' bloklarıyla dinamik nesne üreten sahne tasarlama."},"23":{"title":"Proje Planlama: Kendi Oyunum / Simülasyonum","desc":"6. sınıf dönem projesi için problem tanımı, kullanıcı senaryosu, değişken listesi ve ekran akışını planlama."},"24":{"title":"Blok Kodlama Atölyesi 1: Temel Mekanik","desc":"Projenin ana karakter hareketi, sahne geçişleri ve temel oyun/uygulama kurallarını kodlama."},"25":{"title":"Blok Kodlama Atölyesi 2: İleri Mantık","desc":"Koşul zincirleri, sayaçlar, klonlama veya liste kullanarak projenin çekirdek işlevini tamamlama."},"26":{"title":"Blok Kodlama Atölyesi 3: Arayüz & Seviye","desc":"Başlangıç menüsü, talimat ekranı, ses efektleri ve zorluk kademelerini ekleyerek kullanıcı deneyimini iyileştirme."},"27":{"title":"Test Senaryoları & Hata Ayıklama (Debugging)","desc":"Projeyi uç durumlarda (puan sıfırın altına düşerse, süre biterse) test edip tespit edilen hataları düzeltme."},"28":{"title":"Proje İyileştirme & Akran Geri Bildirimi","desc":"İkili eşleşmeyle birbirinin projesini test etme, alınan geri bildirimlere göre son geliştirmeleri yapma."},"29":{"title":"Proje Değerlendirme & YZ Destekli Ürün Fikri","desc":"Scratch projesini rubrikle değerlendirme; ikinci saatte 'Blok Tabanlı + YZ Destekli Ürün' için gerçek hayat gereksinimlerini belirleme."},"30":{"title":"Bilişim Haftası: Akıllı Çözümler Sergisi","desc":"Bilişim Haftası kapsamında hazırlanan projelerin paylaşımı ve siber güvenlik/yapay zekâ farkındalık etkinliği."},"31":{"title":"YZ Destekli Blok Proje 1: Gereksinim & Veri","desc":"Machine Learning for Kids / Stretch3 / Scratch YZ uzantısında proje gereksinimlerini belirleme ve eğitim verilerini (metin/görüntü/ses) toplama."},"32":{"title":"YZ Destekli Blok Proje 2: Model Eğitimi","desc":"Toplanan örneklerle YZ modelini eğitip güven skorlarını test etme; zayıf kategorilere ek veri ekleme."},"33":{"title":"YZ Destekli Blok Proje 3: Blok Entegrasyonu","desc":"Eğitilen YZ modelini blok tabanlı ortama bağlayıp tanınan sınıfa göre kukla tepkisi/ekran yanıtı kodlama."},"34":{"title":"YZ Destekli Blok Proje 4: Arayüz & Senaryo","desc":"Uygulamaya yönlendirici ekran, hata/belirsizlik durumu yanıtı ve görsel geri bildirimler ekleme."},"35":{"title":"YZ Destekli Blok Proje 5: Test & İyileştirme","desc":"Farklı kullanıcılarla modeli test edip yanlış tahminleri kaydetme ve hem veri setini hem kod bloklarını iyileştirme."},"36":{"title":"YZ Destekli Ürün Sunum Hazırlığı","desc":"Ürünün hangi problemi çözdüğünü, nasıl eğitildiğini ve sınırlarını anlatan 2 dakikalık canlı demo sunumu hazırlama."},"37":{"title":"Yıl Sonu Dijital Ürün Paylaşımı & Değerlendirme","desc":"Yıl boyunca geliştirilen projelerin sunulması, sınıf içi oylama ve yıl sonu genel değerlendirmesi."}},"tahta":{"1":{"title":"Yenilikçi Teknoloji Kartları & Frayer Modeli","desc":"Akıllı tahtada IoT, AR/VR ve otonom araç videolarını inceleme; grupların seçtiği bir teknoloji için kâğıtta Frayer modeli (tanım/özellik/örnek/örnek olmayan) doldurması."},"2":{"title":"2040 Gelecek Senaryosu Atölyesi","desc":"Tahtada teknolojinin tarihsel ivmesini inceleme; grupların '2040'ta Okul / Sağlık / Ulaşım' konulu çıkarım kartı oluşturup sunması."},"3":{"title":"Canlı Tahta Tablolama: Hücre & Formül Yarışı","desc":"Akıllı tahtada LibreOffice Calc açıp sınıfça 'Okul Kantini Bütçesi' kurma; hücre adresi bulma ve TOPLA/ORTALAMA formül tahmini yarışması."},"4":{"title":"Sınıf Anketi → Canlı Tablo ve Grafik","desc":"Sınıftan anlık veri toplama (günlük okuma/uyku süresi), akıllı tahtada tabloya girip grafik türlerini (sütun/pasta/çizgi) karşılaştırarak yorumlama."},"5":{"title":"Codeweek 2026: Algoritma Parkuru (Unplugged)","desc":"Kâğıt kod kartları ve akıllı tahta etkileşimli bulmacalarıyla yerli teknolojiler temalı takım kodlama yarışması."},"6":{"title":"Ses Dalgaları & 45 Saniyelik Podcast Senaryosu","desc":"Akıllı tahtada Audacity ile canlı ses dalgası ve efekt demosu; grupların kâğıtta 'Okul Radyosu Duyurusu' ses kurgusu (konuşma+efekt+müzik) yazması."},"7":{"title":"Tahtada Canlı Ses Kurgusu & Değerlendirme","desc":"Seçilen 2 grup senaryosunu sınıf mikrofonu/hazır seslerle akıllı tahtada canlı kurgulama ve ses kalitesi ölçütleriyle değerlendirme."},"8":{"title":"Storyboard (Resimli Senaryo) Atölyesi","desc":"Akıllı tahtada kısa bir videonun kurgu katmanlarını çözümleme; grupların 6 karelik 'Güvenli Teknoloji' video storyboard'u çizmesi."},"9":{"title":"Canlı Video Montaj İstasyonu","desc":"Akıllı tahtada hazır kliplerle sınıfın belirlediği kesme, yazı ve geçiş kararlarını anlık uygulayarak ortak 45 saniyelik sınıf videosu üretme."},"10":{"title":"Video Eleştirisi & Arama Stratejileri","desc":"Oluşturulan videoyu rubrikle değerlendirme; ardından tahtada belirsiz vs. odaklı arama kelimesi yarışması."},"11":{"title":"Arama Operatörü Dedektiflik Oyunu","desc":"Akıllı tahtada canlı Google aramasıyla site:, filetype: ve tırnak operatörü görevlerini takımlarla çözme; eş zamanlı/eş zamansız iletişim araçlarını gruplama."},"12":{"title":"Etkileşimli Tahta Anketi & Etik Kuralları","desc":"Akıllı tahtada sınıfça etkileşimli karar ağacı oluşturma; bilişim etiği ihlallerine karşı grup bazlı güvenlik çözümleri üretme."},"13":{"title":"Telif Hakkı Mahkemesi & Siber Kalkan","desc":"5 gerçek yaşam telif/siber güvenlik vakasını sınıfça 'Yasal mı / İhlal mi?' şeklinde yargılama ve alınacak önlemleri listeleme."},"14":{"title":"Creative Commons Eşleştirme & YZ Verisi","desc":"CC lisans ikonlarını tahtada örnek görsellerle eşleştirme; ardından 'Bir YZ kedi ile köpeği nasıl ayırır?' sorusuyla veri kavramını tartışma."},"15":{"title":"Kâğıt Veri Seti: Önyargıyı Yakala!","desc":"Sadece belirli örnekler içeren eksik veri kartlarıyla YZ eğitme simülasyonu yapma; yanlı verinin hatalı sonuca yol açtığını sınıfça deneyimleme."},"16":{"title":"Akıllı Tahtada Canlı YZ Araçları Deneyi","desc":"Tahtada eğitim amaçlı YZ araçlarını canlı test etme; öğrencilerin prompt (komut) vererek çıktıyı nasıl iyileştirdiğini gözlemlemesi."},"17":{"title":"Sınıf Kamerasıyla Canlı Teachable Machine","desc":"Akıllı tahta/öğretmen bilgisayarı kamerasıyla öğrencilerin el hareketlerini (Taş–Kağıt–Makas) canlı öğreterek YZ modeli kurma ve test etme."},"18":{"title":"1. Dönem Teknoloji Quiz & Değerlendirme","desc":"1. dönem tüm konularını kapsayan takım bilgi yarışması ve dönem ürünlerinin değerlendirilmesi."},"19":{"title":"YZ Modeli Tasarım Kartı (Gerçek Hayat)","desc":"Grupların günlük bir problem (kütüphane kitap ayırma, gürültü ölçer vb.) için 'Girdi Verisi – Sınıflar – Test Planı' kartı oluşturup sunması."},"20":{"title":"Değişken Kutuları (Kâğıt Bardak Oyunu)","desc":"Üzerinde 'Puan', 'Can', 'Süre' yazan kutular/tahta değişkenleriyle canlı değer güncelleme oyunu; akıllı tahtada Scratch değişken demosu."},"21":{"title":"Mantık Kapıları: VE / VEYA / DEĞİL Oyunu","desc":"Sınıfta ayağa kalkma oyunu ('Gözlüklü VE 5. harfi A olanlar...') ile mantıksal operatörleri somutlaştırma; tahtada Scratch koşul testi."},"22":{"title":"Haber Salma & Klonlama Simülasyonu","desc":"Akıllı tahtada bir kuklanın 'haber sal' ile diğerlerini tetiklemesini canlı kodlama; grupların kâğıtta olay-tepki diyagramı çizmesi."},"23":{"title":"Takım Projesi Planlama Atölyesi","desc":"Grupların Scratch projesi için senaryo, değişkenler ve sahne akışını kâğıt üzerinde planlaması."},"24":{"title":"Tahtada Ortak Kodlama 1: Hareket & Değişken","desc":"Seçilen tasarımın ana hareket ve sayaç bloklarını öğrencilerin sırayla akıllı tahtada sürükleyip birleştirmesi."},"25":{"title":"Tahtada Ortak Kodlama 2: Koşul & Haber Sal","desc":"Ortak projeye çoklu koşul ve sahne geçişi ekleyip 'Bu kod çalışınca ne olur?' tahmin oyunu oynama."},"26":{"title":"Tahtada Ortak Kodlama 3: Seviye & Görsellik","desc":"Projeye başlangıç ekranı, puan hedefi ve kazanma/kaybetme akışını sınıfça ekleme."},"27":{"title":"Kâğıt Hata Ayıklama (Bug Avı Maratonu)","desc":"Akıllı tahtada gösterilen 6 hatalı Scratch kod bloğu ekran görüntüsündeki hataları takımların bulup düzeltmesi."},"28":{"title":"Kod İyileştirme & Optimizasyon Yarışı","desc":"Uzun tekrarlı kod bloklarını döngü ve değişken kullanarak en az blokla yeniden yazma yarışması."},"29":{"title":"Proje Rubriği & YZ Destekli Ürün Fikri","desc":"Ortak projeyi ölçütlere göre değerlendirme; grupların 'YZ + Scratch' birleşimli akıllı uygulama fikri üretmesi."},"30":{"title":"Bilişim Haftası: Dijital Farkındalık Şenliği","desc":"Bilişim Haftası'na özel güvenli internet münazarası ve sınıf içi teknoloji fikir posteri paylaşımı."},"31":{"title":"YZ Projesi 1: Problem ve Veri Planı","desc":"Sınıfın seçtiği YZ destekli uygulama (örn. duygusal metin veya sesli komut asistanı) için eğitim cümlelerini/örneklerini sınıfça toplama."},"32":{"title":"YZ Projesi 2: Tahtada Canlı Model Eğitimi","desc":"Toplanan sınıf verilerini akıllı tahtada modele girip eğitme; her gruptan yeni test cümleleri/örnekleri alarak başarı oranını ölçme."},"33":{"title":"YZ Projesi 3: Blok Ortamına Bağlama","desc":"Eğitilen modelin çıktılarını akıllı tahtada blok kodlara bağlayıp kuklanın doğru tepkiyi vermesini kodlama."},"34":{"title":"YZ Projesi 4: Kullanıcı Senaryosu & Arayüz","desc":"Uygulamaya karşılama ekranı, yönlendirme ve düşük güven skorunda 'Tekrar dener misin?' tepkisini ekleme."},"35":{"title":"YZ Projesi 5: Sınıf İçi Canlı Test & Hata Kaydı","desc":"Öğrencilerin sırayla tahtadaki YZ uygulamasını test edip yanıldığı örnekleri not alması ve modeli güçlendirmesi."},"36":{"title":"Ürün Tanıtım Sunumu (2 Dakikalık Pitch)","desc":"Grupların kendi tasarladığı YZ destekli dijital ürün fikrini ve sınıf projesinin çalışma mantığını sunması."},"37":{"title":"Yıl Sonu Teknoloji Şenliği & Değerlendirme","desc":"Yıl boyu yapılan ortak uygulamaların oynanması, kazanım özeti ve yıl sonu değerlendirmesi."}}},"5_rob":{"lab":{"1":{"title":"Robot mu, Makine mi? Sensör–İşlemci–Eyleyici","desc":"Ev, sağlık ve sanayi robotlarını inceleme; robotik temel kavramlarını (algılayıcı, kontrol kartı, motor/LED) dijital sınıflandırma tablosunda gruplama."},"2":{"title":"Robotik Etik & Güvenlik Senaryoları","desc":"Otonom araç, kamera taşıyan drone ve ev robotlarında mahremiyet/güvenlik risklerini tartışma; 5 maddelik 'Robotik Güvenlik Kuralları' belgesi hazırlama."},"3":{"title":"Akıllı Kapı Algoritması & Akış Şeması","desc":"Günlük bir robotik problemi (otomatik sulama veya engel algılayan robot) seçip girdi (sensör), çıktı (motor/LED) ve akış şemasını çizme."},"4":{"title":"Robotik Algoritma Test & Hata Ayıklama","desc":"Verilen engelden kaçan robot algoritmasını farklı sensör girdileriyle (engel var/yok) test edip mantık hatalarını ayıklama."},"5":{"title":"Codeweek 2026: Yerli Robotik Görev Parkuru","desc":"Yerli ve millî teknoloji temalı (otonom İHA/kara aracı) blok tabanlı kodlama görevlerini ve problem çözme kartlarını tamamlama."},"6":{"title":"Çevrim İçi Robotik Ortamlarını Keşfet","desc":"Tinkercad Circuits, mBlock ve MakeCode (micro:bit) arayüzlerini açıp araç kutusu, simülasyon ve blok alanlarını inceleme."},"7":{"title":"Göreve Uygun Ortam Seçimi","desc":"Verilen 3 farklı proje senaryosu (devre benzetimi, ekran animasyonu, sensörlü kart) için en uygun çevrim içi ortamı gerekçesiyle seçip deneme."},"8":{"title":"Çalışma Alanı Düzenleme & İlk Bağlantı","desc":"Seçilen blok tabanlı ortamda hesap/proje klasörü düzenleme, sanal kart (Arduino/micro:bit) ekleme ve ilk 'Merhaba' çıktısını çalıştırma."},"9":{"title":"Robotik Kod Blokları Sözlüğü","desc":"Giriş, çıkış, kontrol, zamanlama ve operatör bloklarını inceleyip her kategoriden bir bloğun işlevini deneyerek not alma."},"10":{"title":"Sıralı Kod Akışı: LED / Ekran Deseni","desc":"Sıralı bloklarla adım adım çalışan ışıklı sinyal dizisi (ör. SOS mors sinyali veya 3 aşamalı ışık sırası) kodlayıp simülasyonda çalıştırma."},"11":{"title":"Tekrarlı İşlemler: Döngüyle Yanıp Sönen Sinyal","desc":"Sürekli ve belirli sayıda tekrar bloklarını kullanarak polis çakarı / yürüyen ışık dizisi oluşturma ve bekleme sürelerini ayarlama."},"12":{"title":"Koşula Bağlı İşlemler: Buton & Sensör Kararı","desc":"Eğer-ise-değilse bloklarıyla 'Butona basıldıysa LED yansın / sıcaklık yüksekse uyarı versin' koşul mantığını simülasyonda kodlama."},"13":{"title":"Bileşen Performans Değerlendirmesi","desc":"Sıralı, döngülü ve koşullu bloklarla hazırlanmış iki farklı robotik kodu karşılaştırıp verimlilik ve okunabilirlik açısından değerlendirme."},"14":{"title":"Tinkercad Benzetim 1: Gerçek Hayat Problemi","desc":"Tinkercad Circuits'te çözülebilecek bir günlük problem (yaya geçidi trafik lambası veya karanlıkta yanan sokak lambası) belirleyip malzeme listesi çıkarma."},"15":{"title":"Tinkercad Benzetim 2: Devre Modeli Kurma","desc":"Breadboard, LED, 220Ω direnç, buton/buzzer ve Arduino/pil bağlantılarını Tinkercad üzerinde doğru kutuplarla (+ / -) kurma."},"16":{"title":"Tinkercad Benzetim 3: Simülasyon & Güvenlik Kontrolü","desc":"Kurulan devreyi simülasyonda çalıştırma; dirençsiz bağlantıda oluşan uyarıyı gözlemleyip devreyi sürdürülebilirlik açısından değerlendirme."},"17":{"title":"Fiziksel Devre 1: Bileşen Tanıma & İş Güvenliği","desc":"Gerçek breadboard, jumper kablo, LED, direnç, buton ve güç kaynağını masada tanıma; kısa devre ve kutup güvenliği kontrol listesi oluşturma."},"18":{"title":"1. Dönem Robotik Sergisi & Değerlendirme","desc":"1. dönem boyunca geliştirilen algoritma, simülasyon ve devre modellerinin paylaşılması ve dönem değerlendirmesi."},"19":{"title":"Fiziksel Devre 2: Güvenli Breadboard Kurulumu","desc":"İkili/üçlü gruplarla belirlenen temel devreyi (buton kontrollü LED veya buzzer uyarı devresi) fiziksel breadboard üzerinde güvenli şekilde kurma."},"20":{"title":"Fiziksel Devre 3: Çalıştırma & Ölçümleme","desc":"Kurulan fiziksel devreyi enerji vererek test etme, çalışmayan bağlantıları (kutup/gevşek pin) kontrol edip sonucu değerlendirme."},"21":{"title":"Blok Robotik Programlama 1: Plan & Tasarım","desc":"Tinkercad/mBlock üzerinde sensörlü bir sistem (otomatik trafik ışığı veya mesafe uyarısı) için pin haritası ve blok akış planı oluşturma."},"22":{"title":"Blok Robotik Programlama 2: Kodlama","desc":"Planlanan pin numaralarına göre dijital/analog okuma ve çıkış bloklarını birleştirerek çalışan robotik programı oluşturma."},"23":{"title":"Blok Robotik Programlama 3: Kod Değerlendirme","desc":"Oluşturulan robotik programı 'gereksiz tekrar var mı, pinler doğru mu, gecikmeler dengeli mi?' ölçütlerine göre gözden geçirme."},"24":{"title":"Robotik Test Senaryoları Oluşturma","desc":"Geliştirilen programı 3 farklı test senaryosuyla (normal durum, sınır değer, beklenmeyen girdi) simülasyonda sınayıp test tablosuna kaydetme."},"25":{"title":"Robotik Hata Ayıklama (Pin & Mantık Bug Avı)","desc":"Testte yakalanan pin uyuşmazlığı, ters koşul ve zamanlama hatalarını ayıklayıp kararlı çalışan son sürümü kaydetme."},"26":{"title":"Giriş Düzeyi Ürün 1: İhtiyaç & Gereksinimler","desc":"Okul veya ev için toplumsal fayda sağlayan giriş düzeyi bir ürün (örn. 'Akıllı Gece Lambası' veya 'Sessizlik Uyarıcısı') belirleyip gereksinim listesi yazma."},"27":{"title":"Giriş Düzeyi Ürün 2: Araç-Gereç & Sensör Seçimi","desc":"Seçilen ürün için gerekli sensör (LDR/buton/mesafe), eyleyici (LED/buzzer/servo) ve kart seçimini gerekçelendirme."},"28":{"title":"Giriş Düzeyi Ürün 3: Prototip Oluşturma","desc":"Tinkercad simülasyonunda ve/veya laboratuvar kitleriyle giriş düzeyi ürünün devre + blok yazılım prototipini oluşturma."},"29":{"title":"Giriş Düzeyi Ürün 4: Ölçütlere Göre Çalıştırma","desc":"Prototipi belirlenen başarı ölçütlerine göre test edip sorunsuz çalışır hâle getirme ve kısa çalışma videosu/ekran görüntüsü alma."},"30":{"title":"Bilişim Haftası: Robotik Prototip Paylaşımı","desc":"Giriş düzeyi robotik prototiplerin ve devre modellerinin sergilenmesi; sorumlu teknoloji kullanımı etkinliği."},"31":{"title":"Orta Düzey Ürün 1: Yeni Gereksinimler","desc":"Giriş düzeyi ürüne ikinci bir sensör veya kademeli tepki ekleyerek orta düzey ürün (örn. 'Kademeli Park Sensörü' veya 'Akıllı Bariyer') tasarlama."},"32":{"title":"Orta Düzey Ürün 2: Uygun Bileşen Seçimi","desc":"Ultrasonik mesafe sensörü, servo motor, RGB LED veya LCD/buzzer gibi bileşenlerin pin ve güç gereksinimlerini eşleştirme."},"33":{"title":"Orta Düzey Ürün 3: Donanım–Yazılım Bütünleştirme","desc":"Çoklu bileşenin devre bağlantısını kurup sensör değerini okuyan blok kodunu donanımla bütünleştirme."},"34":{"title":"Orta Düzey Ürün 4: Prototipi Geliştirme","desc":"Eşik değerleri (örn. <10 cm kırmızı+hızlı bip, 10–30 cm sarı, >30 cm yeşil) ayarlayarak prototipin kararlılığını artırma."},"35":{"title":"Orta Düzey Ürün 5: Ölçütlere Göre Test Etme","desc":"Prototipi ölçüt tablosuyla (doğruluk, tepki hızı, güvenlik) test edip akran grubundan geri bildirim alma."},"36":{"title":"Orta Düzey Ürün 6: Son İyileştirme","desc":"Alınan geri bildirimlere göre kablo düzeni, kod temizliği veya eşik kalibrasyonu yaparak ürünü sunuma hazır hâle getirme."},"37":{"title":"Yıl Sonu Robotik Sergisi & Değerlendirme","desc":"Tamamlanan robotik ürünlerin canlı demo ile sunulması ve yıl sonu öz/akran değerlendirmesi."}}},"7_ds":{"lab":{"1":{"title":"Dijital Sanat Galerisi: Görsel Öge Analizi","desc":"Farklı dijital illüstrasyon, fotoğraf manipülasyonu ve 3B eserleri inceleme; renk, ışık, çizgi ve kompozisyonun ana mesajla ilişkisini analiz kartına yazma."},"2":{"title":"Estetik Eleştiri Raporu","desc":"Seçtiği 2 dijital sanat eserinin ana temasını ve destekleyici sembollerini çözümleyip 1 sayfalık görsel analiz raporu hazırlama."},"3":{"title":"Telif & Creative Commons Dedektifi","desc":"Telifli, kamu malı (CC0) ve Creative Commons (BY/NC/SA) lisanslarını karşılaştırma; Wikimedia/Unsplash'tan doğru kaynak gösterimli görsel toplama."},"4":{"title":"Dijital Sanatta Etik & Şeffaflık Rehberi","desc":"İzinsiz eser kopyalama, sanatçı tarzı taklidi ve YZ şeffaflığı (etiketleme) risklerini inceleyip 5 maddelik 'Dijital Sanatçı Etik Kartı' tasarlama."},"5":{"title":"Tasarım İlkeleri Keşfi: Denge, Kontrast, Hizalama","desc":"Başarılı ve zayıf afiş örneklerini ekranda yan yana kıyaslama; vurgu, hiyerarşi ve boşluk kullanımının okunabilirliğe etkisini işaretleme."},"6":{"title":"Bozuk Afişi Onar (İlkeler Analizi)","desc":"Kasıtlı hizalama ve kontrast hatası olan bir afişi inceleyip hangi tasarım ilkelerinin ihlal edildiğini raporlama ve çözüm önerisi çizme."},"7":{"title":"Tasarım Aracıyla İlk Ürün: Okul Kulüp Afişi","desc":"Canva / LibreOffice Draw / GIMP üzerinde tasarım ilkelerini (ızgara, 2 yazı tipi, renk uyumu) kullanarak okul etkinliği afişi oluşturmaya başlama."},"8":{"title":"Afiş Tasarımı: Tipografi ve Görsel Hiyerarşi","desc":"Afişe başlık hiyerarşisi, telifsiz görsel/vektör ikon ve dengeli renk paleti ekleyip katman düzenini tamamlama."},"9":{"title":"Tasarım Kriterleriyle Revizyon & Dışa Aktarma","desc":"Hazırlanan dijital ürünü tasarım ilkeleri kontrol listesiyle değerlendirip son düzeltmeleri yapma ve yüksek çözünürlüklü PNG/PDF kaydetme."},"10":{"title":"2B Animasyon Temelleri: Kare Hızı & Soğan Zarı","desc":"Scratch / Wick Editor / Piskel arayüzünü tanıma; FPS ve soğan zarı (onion skin) tekniğiyle 'Zıplayan Top' mikro animasyonu oluşturma."},"11":{"title":"Karakter Tasarımı & Hareket Döngüsü","desc":"Basit bir vektör/piksel karakter çizip 4–6 karelik yürüme veya el sallama döngüsü (loop) animasyonu hazırlama."},"12":{"title":"Sahne Kurulumu & Katmanlı Animasyon","desc":"Arka plan, orta plan ve hareketli karakter katmanlarını ayırarak 10 saniyelik mini animasyon sahnesi kurgulama."},"13":{"title":"Animasyona Ses & Zamanlama Ekleme","desc":"Hareketlere uyumlu telifsiz ses efekti ve ritmik zamanlama ekleyerek animasyonun anlatım gücünü artırma."},"14":{"title":"2B Animasyon Dışa Aktarma & Gösterim","desc":"Tamamlanan animasyonu GIF/MP4 olarak dışa aktarma, sınıfta izleme ve teknik/estetik geri bildirim verme."},"15":{"title":"Dijital Hikâye 1: Senaryo & Storyboard","desc":"Sosyal farkındalık veya bilim-kurgu temalı 6 sahnelik dijital hikâye kurgulama; her sahnenin görsel, metin ve ses planını yazma."},"16":{"title":"Dijital Hikâye 2: Sahne Görsellerini Üretme","desc":"Canva / Draw / Scratch üzerinde hikâyenin 6 sahnesine ait tutarlı renk paletine sahip dijital illüstrasyonları hazırlama."},"17":{"title":"Dijital Hikâye 3: Anlatım, Ses ve Geçiş","desc":"Sahneleri sıraya dizip başlık, alt yazı/konuşma balonu ve fon sesi ekleyerek dijital hikâyeyi etkileşimli veya video formatında birleştirme."},"18":{"title":"1. Dönem Dijital Hikâye Galası","desc":"Hazırlanan dijital hikâyelerin sınıfta sunulması, akran değerlendirmesi ve 1. dönem portfolyo özeti."},"19":{"title":"YZ Görsel Araçları & Etkili İstem (Prompt) Sanatı","desc":"Güvenli YZ görsel/tasarım araçlarını tanıma; konu + stil + ışık + kompozisyon formülüyle temel istem (prompt) denemeleri yapma."},"20":{"title":"Stil Deneyleri: Suluboya, Piksel, Minimalist","desc":"Aynı temayı 3 farklı sanat üslubunda üreterek istem değişikliğinin görsel çıktıya etkisini karşılaştırma."},"21":{"title":"YZ Destekli Karma Tasarım (Hibrit Eser)","desc":"YZ ile üretilen bir arka plan veya doku ögesini GIMP/Canva'da kendi tipografi ve vektör çizimleriyle birleştirerek özgün kitap kapağı/afiş tasarlama."},"22":{"title":"YZ Ürün Portfolyosu & İyileştirme","desc":"Üretilen görsellerdeki tutarsızlıkları (el/metin/perspektif hataları) tespit edip düzenleme araçlarıyla rötuşlama ve sergileme."},"23":{"title":"YZ Sanatında Etik 1: Konu, Mesaj ve Özgünlük","desc":"YZ ile üretilmiş eserler ile insan yapımı dijital eserleri yan yana inceleyip duygu, özgünlük ve mesaj aktarımı açısından yorumlama."},"24":{"title":"YZ Sanatında Etik 2: Telif, Yanlılık ve Derin Sahtecilik","desc":"YZ görsellerinde kültürel kalıp yargılar, sanatçı hakları ve yanıltıcı görsel (deepfake) risklerini vaka örnekleriyle analiz etme."},"25":{"title":"Etik Değerlendirme Raporu & Manifesto","desc":"Seçilen 2 YZ dijital sanat eserini etik ölçütlerle değerlendirip 'Sorumlu Dijital Sanat Manifestosu' görseli hazırlama."},"26":{"title":"3B Modelleme Giriş: Tinkercad Çalışma Düzlemi","desc":"Tinkercad 3D arayüzü, bakış açıları (orbit/zoom), temel geometrik şekiller, boyutlandırma ve delik (hole)/gruplama mantığıyla kişiye özel anahtarlık tasarlama."},"27":{"title":"3B Modelleme 2: Hizalama, Aynalama & Çoklu Parça","desc":"Hizalama (Align) ve çoğaltma araçlarıyla masaüstü kalemlik, satranç taşı veya stilize karakter modeli üretme."},"28":{"title":"3B Modelleme 3: Mimari veya Mekanik Obje","desc":"Ölçülü çalışma pratiğiyle minyatür ev, uzay aracı veya hayali araç modeli tasarlama; renk ve oran dengesini sağlama."},"29":{"title":"3B Sahne Kurulumu & Açı/Işık İncelemesi","desc":"Tasarlanan 3B modelleri tek sahnede birleştirip farklı kamera açılarından estetik ekran görüntüleri (render) alma."},"30":{"title":"3B Animasyon 1: Hareket ve Kamera Planı","desc":"3B modelleme/animasyon ortamında (Tinkercad Sim Lab / Blender / CoSpaces) 3B sahnenin hareket senaryosunu ve kamera yolunu planlama."},"31":{"title":"3B Animasyon 2: Fizik veya Anahtar Kare Hareketi","desc":"3B sahnedeki nesnelere hareket, dönme, yer çekimi/çarpışma veya anahtar kare (keyframe) geçişi ekleyip test etme."},"32":{"title":"3B Animasyon 3: Sahne Akışı ve Zamanlama","desc":"3B animasyonun akış hızını, açılış-kapanış kadrajını ve görsel odak noktasını düzenleyerek tutarlı bir kısa sekans oluşturma."},"33":{"title":"3B Animasyon 4: Detaylandırma & Doku/Renk","desc":"Sahneye yardımcı çevre objeleri ve uyumlu renk/malzeme kontrastı ekleyip akıcı çalışmasını kontrol etme."},"34":{"title":"3B Animasyon 5: Final Kayıt & Değerlendirme","desc":"3B animasyonu video/ekran kaydı olarak dışa aktarma ve tasarım + akıcılık rubriğiyle değerlendirme."},"35":{"title":"Okul Temelli Planlama: Dijital Sanat Portfolyosu","desc":"Yıl boyunca üretilen afiş, 2B animasyon, dijital hikâye, YZ eseri ve 3B modellerden kişisel dijital sergi seçkisi hazırlama."},"36":{"title":"Okul Temelli Planlama: Okul Dijital Sergisi Kurulumu","desc":"Sınıfça ortak dijital galeri/sunum akışı hazırlama; her eserin altına sanatçı notu ve lisans etiketi ekleme."},"37":{"title":"Okul Temelli Planlama: Yıl Sonu Sergisi & Kapanış","desc":"Dijital sanat eserlerinin sergilenmesi, öğrenci sunumları ve yıl sonu değerlendirmesi."}}}}};
+
+const COURSES = [
+  { id: 'co_5a_bty', school: 'co', label: '5/A Bilişim', rosterKey: 'co_5a', planKey: '5_bty', actMode: 'lab' },
+  { id: 'co_5a_rob', school: 'co', label: '5/A Robotik', rosterKey: 'co_5a', planKey: '5_rob', actMode: 'lab' },
+  { id: 'co_6a_bty', school: 'co', label: '6/A Bilişim', rosterKey: 'co_6a', planKey: '6_bty', actMode: 'lab' },
+  { id: 'co_7a_ds',  school: 'co', label: '7/A Dij. Sanatlar', rosterKey: 'co_7a', planKey: '7_ds', actMode: 'lab' },
+  { id: 'ma_5a_bty', school: 'ma', label: '5/A Bilişim', rosterKey: 'ma_5a', planKey: '5_bty', actMode: 'tahta' },
+  { id: 'ma_5b_bty', school: 'ma', label: '5/B Bilişim', rosterKey: 'ma_5b', planKey: '5_bty', actMode: 'tahta' },
+  { id: 'ma_6a_bty', school: 'ma', label: '6/A Bilişim', rosterKey: 'ma_6a', planKey: '6_bty', actMode: 'tahta' },
+  { id: 'ma_6b_bty', school: 'ma', label: '6/B Bilişim', rosterKey: 'ma_6b', planKey: '6_bty', actMode: 'tahta' }
+];
+
+const DEFAULT_BEHAVIORS = {
+  co: [
+    'Sırasını düzeltmeden gitti',
+    'Eşyasını / çöpünü unuttu',
+    'Ders dışı sayfa / video açtı',
+    'Sınıfta izinsiz geziyor',
+    'Derste arkadaşıyla konuşuyor',
+    'PC / ekipmana uygunsuz kullanım',
+    'Dersi bölüyor / uyarı aldı',
+    'Görevini yapmadı'
+  ],
+  ma: [
+    'Arkadaşıyla sürekli konuşuyor',
+    'Sakız çiğniyor / yemek yiyor',
+    'Arkadaşını rahatsız ediyor',
+    'Öğretmene saygısızlık ediyor',
+    'Dersi sabote ediyor',
+    'İzinsiz ayağa kalkıyor',
+    'Derste ilgisiz / hazırlıksız',
+    'Tahta / sınıf düzenini bozuyor'
+  ]
+};
+
+// Left column PC-01..PC-07, Right column PC-13..PC-08 (directly below Tahta/Öğretmen Masası)
+const LAB_LEFT_PCS  = ['PC-01','PC-02','PC-03','PC-04','PC-05','PC-06','PC-07'];
+const LAB_RIGHT_PCS = ['PC-13','PC-12','PC-11','PC-10','PC-09','PC-08'];
+
+const DB_NAME = 'CubukluMA_SinifTakip_v5';
+const STORE_NAME = 'appstate';
+let db = null;
+
+function createEmptyRosters() {
+  return { co_5a: [], co_6a: [], co_7a: [], ma_5a: [], ma_5b: [], ma_6a: [], ma_6b: [] };
+}
+
+function createInitialState() {
+  return {
+    version: 5,
+    rosters: createEmptyRosters(),
+    scores: {},        // scores[courseId][week][studentId] = 1|2|3
+    behaviors: {},     // behaviors[courseId][studentId] = [{id, week, date, text}]
+    actDone: {},       // actDone[courseId][week] = true|false
+    actCustom: {},     // actCustom[courseId][week] = {title, desc, link}
+    rollovers: {},     // rollovers[courseId][targetWeek] = {fromWeek, title, note, done}
+    behaviorPresets: JSON.parse(JSON.stringify(DEFAULT_BEHAVIORS))
+  };
+}
+
+let state = createInitialState();
+let ui = {
+  school: 'co',
+  courseId: 'co_5a_bty',
+  week: 14,
+  todayWeek: 14,
+  planOpen: false,
+  swapMode: false,
+  swapSelectedId: null,
+  quizMode: false,
+  quizRevealed: {},
+  viewMode: 'seat',
+  activeStudentId: null,
+  studentTab: 'eval'
+};
+
+function detectCurrentWeek() {
+  const plan = EMBEDDED.plans['5_bty'];
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const todayStr = `${y}-${m}-${d}`;
+  for (let i = 0; i < plan.length; i++) {
+    if (todayStr >= plan[i].start && todayStr <= plan[i].end) return plan[i].w;
+    if (todayStr < plan[i].start) return plan[i].w;
+  }
+  return 37;
+}
+
+// IndexedDB Helpers
+function openDB() {
+  return new Promise((resolve) => {
+    if (!window.indexedDB) return resolve(null);
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = (e) => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains(STORE_NAME)) d.createObjectStore(STORE_NAME);
+    };
+    req.onsuccess = (e) => resolve(e.target.result);
+    req.onerror = () => resolve(null);
+  });
+}
+
+function loadStateFromDB() {
+  return new Promise((resolve) => {
+    if (!db) {
+      try {
+        const raw = localStorage.getItem(DB_NAME);
+        return resolve(raw ? JSON.parse(raw) : null);
+      } catch { return resolve(null); }
+    }
+    const tx = db.transaction(STORE_NAME, 'readonly');
+    const req = tx.objectStore(STORE_NAME).get('main');
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => resolve(null);
+  });
+}
+
+let saveTimer = null;
+function persistState() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    if (db) {
+      try {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(state, 'main');
+      } catch (e) { console.warn('IDB save error', e); }
+    } else {
+      try { localStorage.setItem(DB_NAME, JSON.stringify(state)); } catch {}
+    }
+  }, 150);
+}
+
+// Helpers
+function hasAnyStudents() {
+  return Object.values(state.rosters || {}).some(arr => Array.isArray(arr) && arr.length > 0);
+}
+function getCourse() { return COURSES.find(c => c.id === ui.courseId) || COURSES[0]; }
+function getRoster(c = getCourse()) { return state.rosters?.[c.rosterKey] || []; }
+function getPlanWeek(c = getCourse(), w = ui.week) {
+  const arr = EMBEDDED.plans[c.planKey] || [];
+  return arr.find(x => x.w === w) || arr[0];
+}
+function getActivity(c = getCourse(), w = ui.week) {
+  const def = EMBEDDED.activities?.[c.planKey]?.[c.actMode]?.[String(w)] || { title: 'Etkinlik tanımlanmadı', desc: '' };
+  const custom = state.actCustom?.[c.id]?.[w];
+  if (custom) {
+    return {
+      title: custom.title || def.title,
+      desc: custom.desc !== undefined ? custom.desc : def.desc,
+      link: custom.link || '',
+      isCustom: true
+    };
+  }
+  return { title: def.title, desc: def.desc, link: '', isCustom: false };
+}
+function getScore(courseId, w, stuId) {
+  return state.scores?.[courseId]?.[w]?.[stuId] || 0;
+}
+function getStudentBehaviors(courseId, stuId) {
+  return state.behaviors?.[courseId]?.[stuId] || [];
+}
+function getWeekBehaviors(courseId, stuId, w) {
+  return getStudentBehaviors(courseId, stuId).filter(b => b.week === w);
+}
+function splitName(full) {
+  const parts = full.trim().split(/\s+/);
+  if (parts.length <= 1) return { first: full, last: '' };
+  const last = parts.pop();
+  return { first: parts.join(' '), last };
+}
+function initials(full) {
+  const p = full.trim().split(/\s+/);
+  return ((p[0]?.[0] || '') + (p[p.length - 1]?.[0] || '')).toUpperCase();
+}
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// Navigation
+function switchSchool(sch) {
+  ui.school = sch;
+  const firstCourse = COURSES.find(c => c.school === sch);
+  ui.courseId = firstCourse.id;
+  ui.swapSelectedId = null;
+  ui.quizRevealed = {};
+  renderAll();
+}
+function switchCourse(cid) {
+  ui.courseId = cid;
+  ui.swapSelectedId = null;
+  ui.quizRevealed = {};
+  renderAll();
+}
+function changeWeek(delta) {
+  const nw = Math.max(1, Math.min(37, ui.week + delta));
+  if (nw !== ui.week) {
+    ui.week = nw;
+    renderAll();
+  }
+}
+function jumpToday() {
+  ui.week = ui.todayWeek;
+  renderAll();
+}
+function togglePlanOpen() {
+  ui.planOpen = !ui.planOpen;
+  document.getElementById('planBody').classList.toggle('open', ui.planOpen);
+  document.getElementById('planChev').classList.toggle('open', ui.planOpen);
+}
+function copyOutcome() {
+  const pw = getPlanWeek();
+  const txt = pw.outcome;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('Öğrenme çıktısı kopyalandı'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('Öğrenme çıktısı kopyalandı');
+  }
+}
+
+// Modes
+function toggleSwapMode() {
+  ui.swapMode = !ui.swapMode;
+  ui.swapSelectedId = null;
+  if (ui.swapMode) ui.quizMode = false;
+  renderAll();
+}
+function toggleQuizMode() {
+  ui.quizMode = !ui.quizMode;
+  ui.quizRevealed = {};
+  if (ui.quizMode) { ui.swapMode = false; ui.swapSelectedId = null; }
+  renderAll();
+}
+function toggleViewMode() {
+  ui.viewMode = ui.viewMode === 'seat' ? 'cards' : 'seat';
+  renderAll();
+}
+function exitSpecialModes() {
+  ui.swapMode = false;
+  ui.swapSelectedId = null;
+  ui.quizMode = false;
+  ui.quizRevealed = {};
+  renderAll();
+}
+
+// Student Tap Handling
+function onStudentTap(stuId) {
+  const c = getCourse();
+  const roster = getRoster(c);
+
+  if (ui.swapMode) {
+    if (!ui.swapSelectedId) {
+      ui.swapSelectedId = stuId;
+      renderSeating();
+      renderToolbar();
+      return;
+    }
+    if (ui.swapSelectedId === stuId) {
+      ui.swapSelectedId = null;
+      renderSeating();
+      renderToolbar();
+      return;
+    }
+    const s1 = roster.find(x => x.id === ui.swapSelectedId);
+    const s2 = roster.find(x => x.id === stuId);
+    if (s1 && s2) {
+      const tmp = s1.seat;
+      s1.seat = s2.seat;
+      s2.seat = tmp;
+      ui.swapSelectedId = null;
+      persistState();
+      showToast(`${splitName(s1.name).first} ⇄ ${splitName(s2.name).first}`);
+      renderSeating();
+      renderToolbar();
+    }
+    return;
+  }
+
+  if (ui.quizMode) {
+    ui.quizRevealed[stuId] = true;
+    renderSeating();
+    setTimeout(() => {
+      delete ui.quizRevealed[stuId];
+      if (ui.quizMode) renderSeating();
+    }, 2600);
+    return;
+  }
+
+  openStudentModal(stuId);
+}
+
+function moveSelectedToSeat(targetSeat) {
+  if (!ui.swapMode || !ui.swapSelectedId) return;
+  const roster = getRoster();
+  const s = roster.find(x => x.id === ui.swapSelectedId);
+  if (!s) return;
+  s.seat = targetSeat;
+  ui.swapSelectedId = null;
+  persistState();
+  showToast(`${splitName(s.name).first} → ${targetSeat}`);
+  renderSeating();
+  renderToolbar();
+}
+
+// Render Functions
+function renderAll() {
+  document.body.classList.toggle('school-ma', ui.school === 'ma');
+  document.getElementById('btnSchoolCO').classList.toggle('active', ui.school === 'co');
+  document.getElementById('btnSchoolMA').classList.toggle('active', ui.school === 'ma');
+  document.getElementById('setupBanner').style.display = hasAnyStudents() ? 'none' : 'block';
+  renderClassPills();
+  renderPlan();
+  renderActivity();
+  renderToolbar();
+  renderSeating();
+  renderBottomStats();
+}
+
+function renderClassPills() {
+  const wrap = document.getElementById('classPills');
+  const list = COURSES.filter(c => c.school === ui.school);
+  wrap.innerHTML = list.map(c => {
+    const cnt = (state.rosters?.[c.rosterKey] || []).length;
+    return `<button class="class-pill ${c.id === ui.courseId ? 'active' : ''}" onclick="switchCourse('${c.id}')">
+      <span>${esc(c.label)}</span><span class="pill-count">(${cnt})</span>
+    </button>`;
+  }).join('');
+}
+
+function renderPlan() {
+  const pw = getPlanWeek();
+  document.getElementById('planWeekBadge').textContent = `${pw.w}. Hafta`;
+  document.getElementById('planDateText').textContent = pw.date;
+  document.getElementById('btnJumpToday').style.display = (ui.week !== ui.todayWeek) ? 'inline-block' : 'none';
+  document.getElementById('planPreviewLine').textContent = pw.outcome.replace(/\n+/g, ' • ');
+  document.getElementById('planOutcomeFull').textContent = pw.outcome;
+  document.getElementById('planProcessFull').textContent = pw.process;
+  document.getElementById('planBody').classList.toggle('open', ui.planOpen);
+  document.getElementById('planChev').classList.toggle('open', ui.planOpen);
+}
+
+function renderActivity() {
+  const c = getCourse();
+  const act = getActivity(c, ui.week);
+  const done = !!(state.actDone?.[c.id]?.[ui.week]);
+  const rolledNext = !!(state.rollovers?.[c.id]?.[ui.week + 1]);
+  const incomingRoll = state.rollovers?.[c.id]?.[ui.week];
+
+  const rc = document.getElementById('rolloverContainer');
+  if (incomingRoll && !incomingRoll.done) {
+    rc.innerHTML = `
+      <div class="rollover-banner">
+        <div class="rollover-top">
+          <span class="rollover-tag">↩ ${incomingRoll.fromWeek}. HAFTADAN DEVREDEN ETKİNLİK</span>
+        </div>
+        <div class="rollover-title">${esc(incomingRoll.title)}</div>
+        ${incomingRoll.note ? `<div class="rollover-note">📝 ${esc(incomingRoll.note)}</div>` : ''}
+        <div class="rollover-actions">
+          <button class="mini-btn green solid" onclick="completeIncomingRollover()">✓ Devri Tamamla</button>
+          <button class="mini-btn amber" onclick="reRollIncoming()">↪ Tekrar Haftaya Devret</button>
+        </div>
+      </div>`;
+  } else {
+    rc.innerHTML = '';
+  }
+
+  document.getElementById('actEnvPill').textContent =
+    c.actMode === 'lab' ? '💻 Lab Uygulaması' : '📺 Etkileşimli Tahta / Sınıf Etkinliği';
+  document.getElementById('actTitle').textContent = act.title;
+  document.getElementById('actDesc').textContent = act.desc;
+
+  // Material / Antigravity link display
+  const matWrap = document.getElementById('actMatWrap');
+  if (act.link && act.link.trim()) {
+    const raw = act.link.trim();
+    const isUrl = /^https?:\/\//i.test(raw) || /^www\./i.test(raw);
+    matWrap.style.display = 'block';
+    if (isUrl) {
+      const href = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+      matWrap.innerHTML = `<a class="mat-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">🔗 Materyali / Antigravity'yi Aç ↗</a>`;
+    } else {
+      matWrap.innerHTML = `<div class="mat-note">📎 Materyal: ${esc(raw)}</div>`;
+    }
+  } else {
+    matWrap.style.display = 'none';
+    matWrap.innerHTML = '';
+  }
+
+  const statusPill = document.getElementById('actStatusPill');
+  if (done) {
+    statusPill.style.display = 'inline-block';
+    statusPill.className = 'act-status-pill done';
+    statusPill.textContent = '✓ Tamamlandı';
+  } else if (rolledNext) {
+    statusPill.style.display = 'inline-block';
+    statusPill.className = 'act-status-pill rolled';
+    statusPill.textContent = `↪ ${ui.week + 1}. Haftaya Devredildi`;
+  } else {
+    statusPill.style.display = 'none';
+  }
+
+  const btnDone = document.getElementById('btnActDone');
+  btnDone.className = done ? 'mini-btn green solid' : 'mini-btn green';
+  btnDone.textContent = done ? '✓ Tamamlandı' : '✓ Tamamla';
+}
+
+function renderToolbar() {
+  document.getElementById('btnSwapMode').classList.toggle('active', ui.swapMode);
+  document.getElementById('btnQuizMode').classList.toggle('active', ui.quizMode);
+  document.getElementById('btnViewMode').textContent = ui.viewMode === 'seat' ? '▤ Geniş Kart' : '⊞ Kuşbakışı';
+
+  const hint = document.getElementById('modeHint');
+  const hText = document.getElementById('modeHintText');
+  if (ui.swapMode) {
+    hint.style.display = 'flex';
+    if (ui.swapSelectedId) {
+      const s = getRoster().find(x => x.id === ui.swapSelectedId);
+      hText.textContent = `Seçili: ${s ? s.name : ''} — Takas için başka öğrenciye veya "+ Taşı" butonuna dokun.`;
+    } else {
+      hText.textContent = 'Yer Değiştir aktif: Taşımak veya takas etmek istediğin öğrenciye dokun.';
+    }
+  } else if (ui.quizMode) {
+    hint.style.display = 'flex';
+    hText.textContent = 'Ezberle modu: İsimler gizlendi. İsmini görmek için fotoğrafa dokun.';
+  } else {
+    hint.style.display = 'none';
+  }
+
+  const c = getCourse();
+  const board = document.getElementById('boardBar');
+  board.style.display = ui.viewMode === 'seat' ? 'flex' : 'none';
+  board.innerHTML = c.school === 'co'
+    ? '<span>🖥️ TAHTA / ÖĞRETMEN MASASI</span>'
+    : '<span>📺 ETKİLEŞİMLİ TAHTA / ÖĞRETMEN MASASI</span>';
+}
+
+function renderStudentTile(st) {
+  const c = getCourse();
+  const sc = getScore(c.id, ui.week, st.id);
+  const wBeh = getWeekBehaviors(c.id, st.id, ui.week).length;
+  const nm = splitName(st.name);
+  const isSel = ui.swapMode && ui.swapSelectedId === st.id;
+  const hideName = ui.quizMode && !ui.quizRevealed[st.id];
+
+  const imgHtml = st.photo
+    ? `<img class="stu-photo" src="${st.photo}" alt="${esc(st.name)}" loading="lazy">`
+    : `<div class="stu-avatar">${esc(initials(st.name))}</div>`;
+
+  const scBadge = sc ? `<span class="badge-score s${sc}">${sc}</span>` : '';
+  const warnBadge = wBeh ? `<span class="badge-warn">⚠${wBeh}</span>` : '';
+
+  const nameHtml = hideName
+    ? `<div class="stu-name-hidden">? ? ?</div>`
+    : `<div class="stu-first">${esc(nm.first)}</div><div class="stu-last">${esc(nm.last)}</div>`;
+
+  return `
+    <button class="stu-tile ${isSel ? 'swap-selected' : ''}" onclick="onStudentTap('${st.id}')">
+      <div class="stu-photo-wrap">${imgHtml}${warnBadge}${scBadge}</div>
+      <div class="stu-name-box">${nameHtml}</div>
+    </button>`;
+}
+
+function renderSeating() {
+  const c = getCourse();
+  const roster = getRoster(c);
+  const container = document.getElementById('seatingContainer');
+
+  if (ui.viewMode === 'cards') {
+    if (!roster.length) {
+      container.innerHTML = `<div class="card" style="padding:18px;text-align:center;color:var(--muted);font-size:12.5px;">Bu sınıfta henüz öğrenci yok. Yukarıdan <strong>ogrenci_paketi.json</strong> dosyasını yükleyin.</div>`;
+      return;
+    }
+    const sorted = [...roster].sort((a, b) => a.no - b.no);
+    container.innerHTML = `<div class="cards-grid">${sorted.map(st => {
+      const sc = getScore(c.id, ui.week, st.id);
+      const wBeh = getWeekBehaviors(c.id, st.id, ui.week).length;
+      const isSel = ui.swapMode && ui.swapSelectedId === st.id;
+      const hideName = ui.quizMode && !ui.quizRevealed[st.id];
+      const imgHtml = st.photo
+        ? `<img class="stu-photo" src="${st.photo}" alt="${esc(st.name)}" loading="lazy">`
+        : `<div class="stu-avatar" style="font-size:26px;">${esc(initials(st.name))}</div>`;
+      return `
+        <button class="large-card ${isSel ? 'swap-selected' : ''}" onclick="onStudentTap('${st.id}')">
+          <div class="stu-photo-wrap">
+            ${imgHtml}
+            ${wBeh ? `<span class="badge-warn" style="font-size:11px;padding:2px 6px;">⚠ ${wBeh}</span>` : ''}
+            ${sc ? `<span class="badge-score s${sc}" style="width:24px;height:24px;font-size:13px;">${sc}</span>` : ''}
+          </div>
+          <div class="large-card-meta">
+            <div class="large-card-seat">${esc(st.seat)} • No: ${st.no}</div>
+            <div class="large-card-name">${hideName ? 'İsmi görmek için dokun' : esc(st.name)}</div>
+          </div>
+        </button>`;
+    }).join('')}</div>`;
+    return;
+  }
+
+  // SEATING MAP VIEW
+  if (c.school === 'co') {
+    const bySeat = {};
+    roster.forEach(st => {
+      if (!bySeat[st.seat]) bySeat[st.seat] = [];
+      bySeat[st.seat].push(st);
+    });
+
+    const renderPC = (pcId) => {
+      const sts = bySeat[pcId] || [];
+      const canMoveHere = ui.swapMode && ui.swapSelectedId && sts.length < 2 && !sts.some(x => x.id === ui.swapSelectedId);
+      let body = '';
+      if (sts.length === 0) {
+        body = canMoveHere
+          ? `<button class="pc-empty" style="width:100%;border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft);" onclick="moveSelectedToSeat('${pcId}')">+ Buraya Taşı</button>`
+          : `<div class="pc-empty">Boş PC</div>`;
+      } else {
+        const cls = sts.length === 1 ? 'single' : 'double';
+        body = `<div class="pc-slots ${cls}">${sts.map(s => renderStudentTile(s)).join('')}</div>`;
+      }
+      return `
+        <div class="pc-box">
+          <div class="pc-head">
+            <span class="pc-label">${pcId}</span>
+            ${canMoveHere && sts.length === 1 ? `<button class="move-here-btn" onclick="moveSelectedToSeat('${pcId}')">+ Eşle</button>` : ''}
+          </div>
+          ${body}
+        </div>`;
+    };
+
+    container.innerHTML = `
+      <div class="lab-room">
+        <div class="lab-col">${LAB_LEFT_PCS.map(renderPC).join('')}</div>
+        <div class="corridor"><span>KORİDOR</span></div>
+        <div class="lab-col">${LAB_RIGHT_PCS.map(renderPC).join('')}</div>
+      </div>`;
+  } else {
+    const bySeat = {};
+    roster.forEach(st => { bySeat[st.seat] = st; });
+    const needExtra = roster.length > 24 || Object.keys(bySeat).some(k => parseInt(k.replace('S-',''), 10) > 24);
+
+    const renderSeatSlot = (seatNum) => {
+      const seatId = `S-${String(seatNum).padStart(2, '0')}`;
+      const st = bySeat[seatId];
+      if (st) return renderStudentTile(st);
+      const canDrop = ui.swapMode && ui.swapSelectedId;
+      return canDrop
+        ? `<button class="desk-empty drop-ready" onclick="moveSelectedToSeat('${seatId}')">+ ${seatId}</button>`
+        : `<div class="desk-empty">${seatId}</div>`;
+    };
+
+    let rowsHtml = '';
+    for (let r = 0; r < 4; r++) {
+      let desksHtml = '';
+      for (let col = 0; col < 3; col++) {
+        const base = r * 6 + col * 2 + 1;
+        desksHtml += `<div class="desk-pair">${renderSeatSlot(base)}${renderSeatSlot(base + 1)}</div>`;
+      }
+      rowsHtml += `<div class="class-row">${desksHtml}</div>`;
+    }
+    if (needExtra) {
+      rowsHtml += `<div class="class-row"><div class="desk-pair">${renderSeatSlot(25)}${renderSeatSlot(26)}</div><div></div><div></div></div>`;
+    }
+    container.innerHTML = `<div class="class-rows">${rowsHtml}</div>`;
+  }
+}
+
+function renderBottomStats() {
+  const c = getCourse();
+  const roster = getRoster(c);
+  if (!roster.length) {
+    document.getElementById('bottomStats').innerHTML = `Öğrenci paketi bekleniyor`;
+    return;
+  }
+  let scored = 0, warns = 0;
+  roster.forEach(st => {
+    if (getScore(c.id, ui.week, st.id)) scored++;
+    warns += getWeekBehaviors(c.id, st.id, ui.week).length;
+  });
+  document.getElementById('bottomStats').innerHTML =
+    `<strong>${roster.length}</strong> öğrenci • Puan: <strong>${scored}/${roster.length}</strong> • Uyarı: <strong>${warns}</strong>`;
+}
+
+// Activity Actions
+function toggleActDone() {
+  const c = getCourse();
+  if (!state.actDone[c.id]) state.actDone[c.id] = {};
+  state.actDone[c.id][ui.week] = !state.actDone[c.id][ui.week];
+  persistState();
+  renderActivity();
+  showToast(state.actDone[c.id][ui.week] ? 'Etkinlik tamamlandı ✓' : 'Tamamlandı işareti kaldırıldı');
+}
+
+function openRolloverModal() {
+  const c = getCourse();
+  if (ui.week >= 37) { showToast('Son haftadasınız (37. Hafta)'); return; }
+  document.getElementById('rollClassLabel').textContent = `${ui.school === 'co' ? 'Çubuklu Osmaniye' : 'Mehmet Akif'} ${c.label}`;
+  const existing = state.rollovers?.[c.id]?.[ui.week + 1];
+  document.getElementById('rolloverNoteInput').value = existing ? existing.note : '';
+  openModal('rolloverModal');
+}
+
+function saveRollover() {
+  const c = getCourse();
+  const act = getActivity(c, ui.week);
+  const note = document.getElementById('rolloverNoteInput').value.trim();
+  if (!state.rollovers[c.id]) state.rollovers[c.id] = {};
+  state.rollovers[c.id][ui.week + 1] = {
+    fromWeek: ui.week,
+    title: act.title,
+    note: note || 'Yarım kaldı, devam edilecek.',
+    done: false
+  };
+  persistState();
+  closeModal('rolloverModal');
+  renderActivity();
+  showToast(`${ui.week + 1}. haftaya devredildi ↪`);
+}
+
+function completeIncomingRollover() {
+  const c = getCourse();
+  if (state.rollovers?.[c.id]?.[ui.week]) {
+    state.rollovers[c.id][ui.week].done = true;
+    persistState();
+    renderActivity();
+    showToast('Devreden etkinlik tamamlandı ✓');
+  }
+}
+
+function reRollIncoming() {
+  const c = getCourse();
+  if (ui.week >= 37) { showToast('Son haftadasınız'); return; }
+  const inc = state.rollovers?.[c.id]?.[ui.week];
+  if (!inc) return;
+  const note = prompt('Sonraki haftaya not ekle:', inc.note || '');
+  if (note === null) return;
+  if (!state.rollovers[c.id]) state.rollovers[c.id] = {};
+  state.rollovers[c.id][ui.week + 1] = {
+    fromWeek: inc.fromWeek,
+    title: inc.title,
+    note: note.trim(),
+    done: false
+  };
+  inc.done = true;
+  persistState();
+  renderActivity();
+  showToast(`${ui.week + 1}. haftaya aktarıldı ↪`);
+}
+
+function openEditActivityModal() {
+  const act = getActivity();
+  document.getElementById('editActTitle').value = act.title;
+  document.getElementById('editActDesc').value = act.desc;
+  document.getElementById('editActLink').value = act.link || '';
+  openModal('editActModal');
+}
+
+function saveEditedActivity() {
+  const c = getCourse();
+  const t = document.getElementById('editActTitle').value.trim();
+  const d = document.getElementById('editActDesc').value.trim();
+  const l = document.getElementById('editActLink').value.trim();
+  if (!t) { showToast('Başlık boş olamaz'); return; }
+  if (!state.actCustom[c.id]) state.actCustom[c.id] = {};
+  state.actCustom[c.id][ui.week] = { title: t, desc: d, link: l };
+  persistState();
+  closeModal('editActModal');
+  renderActivity();
+  showToast('Etkinlik kaydedildi ✓');
+}
+
+function resetCurrentActivity() {
+  const c = getCourse();
+  if (state.actCustom?.[c.id]?.[ui.week]) {
+    delete state.actCustom[c.id][ui.week];
+    persistState();
+  }
+  closeModal('editActModal');
+  renderActivity();
+  showToast('Varsayılan etkinliğe dönüldü');
+}
+
+function openAllYearModal() {
+  const c = getCourse();
+  const plan = EMBEDDED.plans[c.planKey];
+  document.getElementById('allYearTitle').textContent = `📖 ${c.label} • 37 Hafta`;
+  const wrap = document.getElementById('allYearList');
+  wrap.innerHTML = plan.map(pw => {
+    const act = getActivity(c, pw.w);
+    const done = !!(state.actDone?.[c.id]?.[pw.w]);
+    return `
+      <div class="yr-item ${pw.w === ui.week ? 'current' : ''}" onclick="ui.week=${pw.w}; closeModal('allYearModal'); renderAll();">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+          <span class="wk-badge">${pw.w}. Hafta • ${esc(pw.date)}</span>
+          ${done ? '<span class="act-status-pill done">✓ Tamamlandı</span>' : ''}
+        </div>
+        <div style="font-size:12.5px;font-weight:800;color:var(--ink);">${esc(act.title)} ${act.link ? '🔗' : ''}</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(pw.outcome.replace(/\n+/g,' • '))}</div>
+      </div>`;
+  }).join('');
+  openModal('allYearModal');
+}
+
+// Student Detail Sheet
+function openStudentModal(stuId) {
+  ui.activeStudentId = stuId;
+  ui.studentTab = 'eval';
+  renderStudentSheet();
+  openModal('studentModal');
+}
+
+function setStudentTab(tab) {
+  ui.studentTab = tab;
+  renderStudentSheet();
+}
+
+function renderStudentSheet() {
+  const c = getCourse();
+  const st = getRoster(c).find(x => x.id === ui.activeStudentId);
+  if (!st) return;
+
+  let sum = 0, cnt = 0;
+  const cScores = state.scores?.[c.id] || {};
+  const histArr = [];
+  for (let w = 1; w <= 37; w++) {
+    const v = cScores[w]?.[st.id];
+    if (v) { sum += v; cnt++; histArr.push({ w, v }); }
+  }
+  const avgTxt = cnt ? `Ort: ${(sum / cnt).toFixed(2)} (${cnt} hf)` : 'Henüz puan yok';
+  const allBeh = getStudentBehaviors(c.id, st.id);
+
+  document.getElementById('stuHero').innerHTML = `
+    ${st.photo ? `<img class="stu-hero-img" src="${st.photo}" alt="">` : `<div class="stu-hero-avatar">${esc(initials(st.name))}</div>`}
+    <div class="stu-hero-info">
+      <h3>${esc(st.name)}</h3>
+      <div class="stu-hero-meta">${esc(st.seat)} • No: ${st.no} • ${avgTxt} • ⚠ ${allBeh.length}</div>
+    </div>`;
+
+  document.getElementById('tabEval').classList.toggle('active', ui.studentTab === 'eval');
+  document.getElementById('tabHist').classList.toggle('active', ui.studentTab === 'hist');
+  document.getElementById('stuTabEval').style.display = ui.studentTab === 'eval' ? 'block' : 'none';
+  document.getElementById('stuTabHist').style.display = ui.studentTab === 'hist' ? 'block' : 'none';
+
+  document.getElementById('scoreWeekLabel').textContent = `Ders İçi Başarı ve Katılım (${ui.week}. Hafta)`;
+  const curScore = getScore(c.id, ui.week, st.id);
+  [1, 2, 3].forEach(n => {
+    document.getElementById('scBtn' + n).classList.toggle('active', curScore === n);
+  });
+
+  const presets = state.behaviorPresets?.[c.school] || DEFAULT_BEHAVIORS[c.school];
+  document.getElementById('behChips').innerHTML = presets.map((txt, idx) =>
+    `<button class="beh-chip" onclick="addBehaviorByIndex(${idx})">+ ${esc(txt)}</button>`
+  ).join('');
+
+  const wBehs = getWeekBehaviors(c.id, st.id, ui.week);
+  document.getElementById('weekBehList').innerHTML = wBehs.length
+    ? wBehs.map(b => `
+        <div class="log-item">
+          <div><div class="log-item-text">${esc(b.text)}</div><div class="log-item-date">${esc(b.date)}</div></div>
+          <button class="log-del" onclick="deleteBehavior('${b.id}')">×</button>
+        </div>`).join('')
+    : '<div style="font-size:12px;color:var(--muted);padding:4px 0;">Bu hafta olumsuz davranış kaydı yok.</div>';
+
+  document.getElementById('histScores').innerHTML = histArr.length
+    ? histArr.map(h => `<span class="hist-pill s${h.v}">H${h.w}: ${h.v}</span>`).join('')
+    : '<span style="font-size:12px;color:var(--muted);">Henüz haftalık puan girilmedi.</span>';
+
+  document.getElementById('histBehList').innerHTML = allBeh.length
+    ? [...allBeh].reverse().map(b => `
+        <div class="log-item">
+          <div><div class="log-item-text">${esc(b.text)}</div><div class="log-item-date">${b.week}. Hafta • ${esc(b.date)}</div></div>
+          <button class="log-del" onclick="deleteBehavior('${b.id}')">×</button>
+        </div>`).join('')
+    : '<div style="font-size:12px;color:var(--muted);padding:4px 0;">Hiç olumsuz davranış kaydı yok.</div>';
+}
+
+function setScore(val) {
+  const c = getCourse();
+  const stuId = ui.activeStudentId;
+  if (!state.scores[c.id]) state.scores[c.id] = {};
+  if (!state.scores[c.id][ui.week]) state.scores[c.id][ui.week] = {};
+  const cur = state.scores[c.id][ui.week][stuId];
+  if (cur === val) {
+    delete state.scores[c.id][ui.week][stuId];
+  } else {
+    state.scores[c.id][ui.week][stuId] = val;
+  }
+  persistState();
+  renderStudentSheet();
+  renderSeating();
+  renderBottomStats();
+}
+
+function logBehavior(text) {
+  const c = getCourse();
+  const stuId = ui.activeStudentId;
+  if (!state.behaviors[c.id]) state.behaviors[c.id] = {};
+  if (!state.behaviors[c.id][stuId]) state.behaviors[c.id][stuId] = [];
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  state.behaviors[c.id][stuId].push({
+    id: 'b_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+    week: ui.week,
+    date: dateStr,
+    text: text
+  });
+  persistState();
+  renderStudentSheet();
+  renderSeating();
+  renderBottomStats();
+  showToast('Davranış kaydedildi ⚠');
+}
+
+function addBehaviorByIndex(idx) {
+  const c = getCourse();
+  const presets = state.behaviorPresets?.[c.school] || DEFAULT_BEHAVIORS[c.school];
+  if (presets[idx]) logBehavior(presets[idx]);
+}
+
+function addCustomBehavior() {
+  const inp = document.getElementById('customBehInput');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = '';
+  logBehavior(txt);
+}
+
+function deleteBehavior(bid) {
+  const c = getCourse();
+  const stuId = ui.activeStudentId;
+  const arr = state.behaviors?.[c.id]?.[stuId];
+  if (!arr) return;
+  state.behaviors[c.id][stuId] = arr.filter(x => x.id !== bid);
+  persistState();
+  renderStudentSheet();
+  renderSeating();
+  renderBottomStats();
+}
+
+function handlePhotoUpload(ev) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxW = 140, maxH = 180;
+      let w = img.width, h = img.height;
+      const ratio = Math.min(maxW / w, maxH / h, 1);
+      w = Math.round(w * ratio); h = Math.round(h * ratio);
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+      const st = getRoster().find(x => x.id === ui.activeStudentId);
+      if (st) {
+        st.photo = dataUrl;
+        persistState();
+        renderStudentSheet();
+        renderSeating();
+        showToast('Fotoğraf güncellendi 📷');
+      }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  ev.target.value = '';
+}
+
+function fillRemainingThree() {
+  const c = getCourse();
+  const roster = getRoster(c);
+  if (!roster.length) { showToast('Önce ogrenci_paketi.json yükleyin'); return; }
+  const emptyList = roster.filter(st => !getScore(c.id, ui.week, st.id));
+  if (!emptyList.length) { showToast('Tüm öğrenciler zaten puanlandı'); return; }
+  if (!confirm(`${ui.week}. hafta için puanlanmamış ${emptyList.length} öğrenciye "3 (İyi)" verilsin mi?`)) return;
+  if (!state.scores[c.id]) state.scores[c.id] = {};
+  if (!state.scores[c.id][ui.week]) state.scores[c.id][ui.week] = {};
+  emptyList.forEach(st => { state.scores[c.id][ui.week][st.id] = 3; });
+  persistState();
+  renderSeating();
+  renderBottomStats();
+  showToast(`${emptyList.length} öğrenciye 3 verildi ✓`);
+}
+
+// Report & CSV Export
+function openReportModal() {
+  const c = getCourse();
+  const roster = [...getRoster(c)].sort((a, b) => a.no - b.no);
+  document.getElementById('reportTitle').textContent = `📊 ${c.label} • Değerlendirme Özeti`;
+  if (!roster.length) {
+    document.getElementById('reportTableWrap').innerHTML = '<p style="font-size:12.5px;color:var(--muted);">Henüz öğrenci listesi yüklenmedi.</p>';
+    openModal('reportModal');
+    return;
+  }
+  const cScores = state.scores?.[c.id] || {};
+  const rows = roster.map(st => {
+    let sum = 0, cnt = 0;
+    for (let w = 1; w <= 37; w++) {
+      const v = cScores[w]?.[st.id];
+      if (v) { sum += v; cnt++; }
+    }
+    const avg = cnt ? (sum / cnt).toFixed(2) : '-';
+    const beh = getStudentBehaviors(c.id, st.id).length;
+    return `<tr>
+      <td>${st.no}</td>
+      <td><strong>${esc(st.name)}</strong><br><span style="font-size:10px;color:var(--muted)">${esc(st.seat)}</span></td>
+      <td>${cnt}</td>
+      <td><strong>${avg}</strong></td>
+      <td style="color:${beh ? '#DC2626' : '#64748B'};font-weight:700;">${beh}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('reportTableWrap').innerHTML = `
+    <table class="report-table">
+      <thead><tr><th>No</th><th>Ad Soyad</th><th>Hafta</th><th>Ort. (1-3)</th><th>⚠ Davranış</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  openModal('reportModal');
+}
+
+function exportClassCSV() {
+  const c = getCourse();
+  const roster = [...getRoster(c)].sort((a, b) => a.no - b.no);
+  if (!roster.length) { showToast('İndirilecek öğrenci yok'); return; }
+  const cScores = state.scores?.[c.id] || {};
+  let lines = ['No;Ad Soyad;Yer;Puanlanan Hafta;Ortalama (1-3);Toplam Olumsuz Davranis;Davranis Detayi'];
+  roster.forEach(st => {
+    let sum = 0, cnt = 0;
+    for (let w = 1; w <= 37; w++) {
+      const v = cScores[w]?.[st.id];
+      if (v) { sum += v; cnt++; }
+    }
+    const avg = cnt ? (sum / cnt).toFixed(2).replace('.', ',') : '';
+    const behs = getStudentBehaviors(c.id, st.id);
+    const det = behs.map(b => `H${b.week}: ${b.text}`).join(' | ').replace(/;/g, ',');
+    lines.push(`${st.no};${st.name};${st.seat};${cnt};${avg};${behs.length};${det}`);
+  });
+  downloadFile('\uFEFF' + lines.join('\n'), `${c.id}_ozet.csv`, 'text/csv;charset=utf-8;');
+}
+
+// Settings, Student Package Import & Full Backup
+function openSettingsModal() {
+  document.getElementById('behSchoolHint').textContent =
+    `${ui.school === 'co' ? 'Çubuklu Osmaniye (Lab)' : 'Mehmet Akif (Sınıf)'} için hızlı davranış butonlarına yeni madde ekleyin.`;
+  openModal('settingsModal');
+}
+
+function addBehaviorPreset() {
+  const inp = document.getElementById('newBehPresetInput');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  if (!state.behaviorPresets) state.behaviorPresets = JSON.parse(JSON.stringify(DEFAULT_BEHAVIORS));
+  state.behaviorPresets[ui.school].push(txt);
+  inp.value = '';
+  persistState();
+  showToast('Yeni davranış maddesi eklendi');
+}
+
+function downloadFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportFullBackup() {
+  const d = new Date().toISOString().slice(0, 10);
+  downloadFile(JSON.stringify(state), `sinif_takip_yedek_${d}.json`, 'application/json');
+  showToast('Tam yedek indirildi 💾');
+}
+
+function importPackageOrBackup(ev) {
+  const f = ev.target.files?.[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = (e) => {
+    try {
+      const obj = JSON.parse(e.target.result);
+      if (!obj || !obj.rosters) throw new Error('Geçersiz dosya');
+      const totalLoaded = Object.values(obj.rosters).reduce((acc, a) => acc + (Array.isArray(a) ? a.length : 0), 0);
+      if (obj.type === 'ogrenci_paketi' || !obj.scores) {
+        // Load only rosters & photos without wiping existing scores/activities
+        state.rosters = obj.rosters;
+        persistState();
+        closeModal('settingsModal');
+        renderAll();
+        showToast(`${totalLoaded} öğrenci ve fotoğraflar yüklendi ✓`);
+      } else {
+        // Full backup restore
+        state = Object.assign(createInitialState(), obj, { version: 5 });
+        if (!state.behaviorPresets) state.behaviorPresets = JSON.parse(JSON.stringify(DEFAULT_BEHAVIORS));
+        persistState();
+        closeModal('settingsModal');
+        renderAll();
+        showToast(`Tam yedek yüklendi (${totalLoaded} öğrenci) ✓`);
+      }
+    } catch {
+      alert('Geçersiz JSON dosyası. Lütfen ogrenci_paketi.json veya tam yedek dosyasını seçin.');
+    }
+  };
+  r.readAsText(f);
+  ev.target.value = '';
+}
+
+function exportActivitiesPack() {
+  const pack = {};
+  COURSES.forEach(c => {
+    pack[c.id] = {};
+    for (let w = 1; w <= 37; w++) {
+      const a = getActivity(c, w);
+      pack[c.id][w] = { title: a.title, desc: a.desc, link: a.link || '' };
+    }
+  });
+  downloadFile(JSON.stringify(pack, null, 2), 'etkinlik_paketi_2026_2027.json', 'application/json');
+  showToast('Etkinlik paketi indirildi 📚');
+}
+
+function importActivitiesPack(ev) {
+  const f = ev.target.files?.[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = (e) => {
+    try {
+      const pack = JSON.parse(e.target.result);
+      Object.keys(pack).forEach(cid => {
+        if (!state.actCustom[cid]) state.actCustom[cid] = {};
+        Object.keys(pack[cid]).forEach(w => {
+          if (pack[cid][w]?.title) state.actCustom[cid][w] = pack[cid][w];
+        });
+      });
+      persistState();
+      closeModal('settingsModal');
+      renderActivity();
+      showToast('Etkinlik paketi uygulandı ✓');
+    } catch {
+      alert('Geçersiz etkinlik paketi JSON dosyası.');
+    }
+  };
+  r.readAsText(f);
+  ev.target.value = '';
+}
+
+function clearScoresOnly() {
+  if (!confirm('Öğrenci listesi, fotoğraflar ve oturma düzeni korunacak; sadece 1-2-3 puanlar, davranışlar ve devir notları silinecek. Onaylıyor musunuz?')) return;
+  state.scores = {};
+  state.behaviors = {};
+  state.actDone = {};
+  state.rollovers = {};
+  persistState();
+  closeModal('settingsModal');
+  renderAll();
+  showToast('Puanlar ve davranışlar temizlendi');
+}
+
+function resetAllData() {
+  if (!confirm('Öğrenci listesi, fotoğraflar, puanlar ve tüm kayıtlar bu cihazdan silinecek. Emin misiniz?')) return;
+  state = createInitialState();
+  persistState();
+  closeModal('settingsModal');
+  renderAll();
+  showToast('Tüm veriler silindi');
+}
+
+// Modal helpers
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// Boot
+async function init() {
+  ui.todayWeek = detectCurrentWeek();
+  ui.week = ui.todayWeek;
+  db = await openDB();
+  const saved = await loadStateFromDB();
+  if (saved && saved.rosters) {
+    state = Object.assign(createInitialState(), saved, { version: 5 });
+    if (!state.behaviorPresets) state.behaviorPresets = JSON.parse(JSON.stringify(DEFAULT_BEHAVIORS));
+  } else {
+    persistState();
+  }
+  renderAll();
+}
+init();
+</script>
+</body>
+</html>
