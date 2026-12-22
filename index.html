@@ -162,7 +162,7 @@ button {
 }
 
 .content {
-  padding: 10px;
+  padding: 10px 7px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -543,8 +543,8 @@ button {
 /* Lab Seating Grid (Left PC-01..07 | Corridor | Right PC-13..08) */
 .lab-room {
   display: grid;
-  grid-template-columns: 1fr 22px 1fr;
-  gap: 6px;
+  grid-template-columns: 1fr 20px 1fr;
+  gap: 5px;
   align-items: start;
 }
 .lab-col {
@@ -609,9 +609,11 @@ button {
 .pc-slots {
   display: grid;
   gap: 5px;
+  align-items: stretch;
 }
 .pc-slots.single { grid-template-columns: 1fr; }
 .pc-slots.double { grid-template-columns: 1fr 1fr; }
+.pc-slots.single .stu-tile { background: #FFFFFF; padding-top: 4px; }
 .pc-empty {
   height: 76px;
   border: 1.5px dashed var(--border-strong);
@@ -629,22 +631,24 @@ button {
 .class-rows {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .class-row {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 6px;
+  gap: 4px;
+  align-items: stretch;
 }
 .desk-pair {
   background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 11px;
-  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2.5px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
+  gap: 2.5px;
   box-shadow: var(--shadow);
+  align-items: stretch;
 }
 
 /* Student Tile */
@@ -652,13 +656,14 @@ button {
   position: relative;
   border-radius: 9px;
   overflow: hidden;
-  background: var(--surface-2);
+  background: #FFFFFF;
   border: 1.5px solid #E2E8F0;
   display: flex;
   flex-direction: column;
   text-align: center;
   transition: transform 0.12s, border-color 0.12s;
   width: 100%;
+  height: 100%;
 }
 .stu-tile:active { transform: scale(0.97); }
 .stu-tile.swap-selected {
@@ -668,12 +673,17 @@ button {
 .stu-photo-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.4;
-  background: #E2E8F0;
+  aspect-ratio: 7 / 9;
+  background: #FFFFFF;
   overflow: hidden;
+  flex-shrink: 0;
 }
 .pc-slots.single .stu-photo-wrap {
-  aspect-ratio: 16 / 10;
+  width: 78px;
+  aspect-ratio: 7 / 9;
+  margin: 2px auto 0;
+  border-radius: 7px;
+  border: 1px solid #EEF2F6;
 }
 .stu-photo {
   width: 100%;
@@ -697,6 +707,7 @@ button {
   position: absolute;
   top: 3px;
   right: 3px;
+  z-index: 2;
   width: 20px;
   height: 20px;
   border-radius: 6px;
@@ -716,6 +727,7 @@ button {
   position: absolute;
   top: 3px;
   left: 3px;
+  z-index: 2;
   padding: 1px 4px;
   border-radius: 5px;
   background: #991B1B;
@@ -725,9 +737,9 @@ button {
   box-shadow: 0 1px 3px rgba(0,0,0,0.28);
 }
 .stu-name-box {
-  padding: 3px 2px 4px;
+  padding: 4px 2.5px 5px;
   background: #FFFFFF;
-  min-height: 28px;
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -736,19 +748,20 @@ button {
   font-size: 10.5px;
   font-weight: 800;
   color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.15;
+  line-height: 1.14;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 .stu-last {
   font-size: 9px;
   font-weight: 600;
   color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.15;
+  line-height: 1.14;
+  margin-top: 1px;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 .stu-name-hidden {
   font-size: 10px;
@@ -756,14 +769,16 @@ button {
   color: var(--accent-ink);
   padding: 2px 0;
 }
-.desk-pair .stu-first { font-size: 9.5px; }
-.desk-pair .stu-last { font-size: 8px; }
+.desk-pair .stu-tile { border-radius: 7px; border-width: 1px; }
+.desk-pair .stu-name-box { padding: 3px 1.5px 4px; min-height: 30px; }
+.desk-pair .stu-first { font-size: 8.8px; line-height: 1.12; letter-spacing: -0.02em; }
+.desk-pair .stu-last { font-size: 7.8px; line-height: 1.12; letter-spacing: -0.02em; }
 .desk-pair .badge-score { width: 17px; height: 17px; font-size: 10px; top: 2px; right: 2px; }
 .desk-pair .badge-warn { font-size: 8.5px; padding: 1px 3px; top: 2px; left: 2px; }
 .desk-empty {
   border: 1px dashed var(--border-strong);
-  border-radius: 8px;
-  min-height: 76px;
+  border-radius: 7px;
+  min-height: 94px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -790,18 +805,25 @@ button {
   border-radius: 13px;
   overflow: hidden;
   box-shadow: var(--shadow);
-  text-align: left;
+  text-align: center;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 .large-card.swap-selected {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
 }
 .large-card .stu-photo-wrap {
-  aspect-ratio: 4 / 4.2;
+  width: 112px;
+  max-width: calc(100% - 16px);
+  aspect-ratio: 7 / 9;
+  margin: 10px auto 0;
+  border-radius: 9px;
+  border: 1px solid #EEF2F6;
 }
 .large-card-meta {
-  padding: 7px 8px;
+  padding: 7px 8px 9px;
 }
 .large-card-seat {
   font-size: 10px;
@@ -1623,9 +1645,17 @@ function getStudentBehaviors(courseId, stuId) {
 function getWeekBehaviors(courseId, stuId, w) {
   return getStudentBehaviors(courseId, stuId).filter(b => b.week === w);
 }
+function trTitleCase(str) {
+  return String(str || '').trim().split(/\s+/).filter(Boolean).map(w => {
+    const lw = w.replace(/I/g, 'ı').replace(/İ/g, 'i').toLocaleLowerCase('tr-TR');
+    const ch = lw.charAt(0);
+    const up = ch === 'i' ? 'İ' : (ch === 'ı' ? 'I' : ch.toLocaleUpperCase('tr-TR'));
+    return up + lw.slice(1);
+  }).join(' ');
+}
 function splitName(full) {
-  const parts = full.trim().split(/\s+/);
-  if (parts.length <= 1) return { first: full, last: '' };
+  const parts = trTitleCase(full).split(/\s+/);
+  if (parts.length <= 1) return { first: parts[0] || '', last: '' };
   const last = parts.pop();
   return { first: parts.join(' '), last };
 }
@@ -1926,7 +1956,8 @@ function renderStudentTile(st) {
 
   return `
     <button class="stu-tile ${isSel ? 'swap-selected' : ''}" onclick="onStudentTap('${st.id}')">
-      <div class="stu-photo-wrap">${imgHtml}${warnBadge}${scBadge}</div>
+      ${warnBadge}${scBadge}
+      <div class="stu-photo-wrap">${imgHtml}</div>
       <div class="stu-name-box">${nameHtml}</div>
     </button>`;
 }
@@ -1952,14 +1983,12 @@ function renderSeating() {
         : `<div class="stu-avatar" style="font-size:26px;">${esc(initials(st.name))}</div>`;
       return `
         <button class="large-card ${isSel ? 'swap-selected' : ''}" onclick="onStudentTap('${st.id}')">
-          <div class="stu-photo-wrap">
-            ${imgHtml}
-            ${wBeh ? `<span class="badge-warn" style="font-size:11px;padding:2px 6px;">⚠ ${wBeh}</span>` : ''}
-            ${sc ? `<span class="badge-score s${sc}" style="width:24px;height:24px;font-size:13px;">${sc}</span>` : ''}
-          </div>
+          ${wBeh ? `<span class="badge-warn" style="top:6px;left:6px;font-size:11px;padding:2px 6px;">⚠ ${wBeh}</span>` : ''}
+          ${sc ? `<span class="badge-score s${sc}" style="top:6px;right:6px;width:24px;height:24px;font-size:13px;">${sc}</span>` : ''}
+          <div class="stu-photo-wrap">${imgHtml}</div>
           <div class="large-card-meta">
             <div class="large-card-seat">${esc(st.seat)} • No: ${st.no}</div>
-            <div class="large-card-name">${hideName ? 'İsmi görmek için dokun' : esc(st.name)}</div>
+            <div class="large-card-name">${hideName ? 'İsmi görmek için dokun' : esc(trTitleCase(st.name))}</div>
           </div>
         </button>`;
     }).join('')}</div>`;
@@ -2200,7 +2229,7 @@ function renderStudentSheet() {
   document.getElementById('stuHero').innerHTML = `
     ${st.photo ? `<img class="stu-hero-img" src="${st.photo}" alt="">` : `<div class="stu-hero-avatar">${esc(initials(st.name))}</div>`}
     <div class="stu-hero-info">
-      <h3>${esc(st.name)}</h3>
+      <h3>${esc(trTitleCase(st.name))}</h3>
       <div class="stu-hero-meta">${esc(st.seat)} • No: ${st.no} • ${avgTxt} • ⚠ ${allBeh.length}</div>
     </div>`;
 
