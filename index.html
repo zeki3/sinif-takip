@@ -490,6 +490,10 @@ button { cursor: pointer; border: none; background: none; color: inherit; paddin
   background: var(--surface-2);
 }
 
+/* Seating Area (board at bottom for Mehmet Akif) */
+.seating-area { display: flex; flex-direction: column; gap: 10px; }
+body.school-ma .seating-area { flex-direction: column-reverse; }
+
 /* Classroom Seating Grid */
 .class-rows { display: flex; flex-direction: column; gap: 6px; }
 .class-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; align-items: stretch; }
@@ -1030,13 +1034,13 @@ button { cursor: pointer; border: none; background: none; color: inherit; paddin
       <button class="mini-btn slate" onclick="exitSpecialModes()">Bitir</button>
     </div>
 
-    <!-- 4. TAHTA / ÖĞRETMEN MASASI -->
-    <div class="board-bar" id="boardBar">
-      <span>🖥️ TAHTA / ÖĞRETMEN MASASI</span>
+    <!-- 4 & 5. Seating Chart + Board/Teacher Desk (flipped bottom-up in Mehmet Akif) -->
+    <div class="seating-area" id="seatingArea">
+      <div class="board-bar" id="boardBar">
+        <span>🖥️ TAHTA / ÖĞRETMEN MASASI</span>
+      </div>
+      <section id="seatingContainer"></section>
     </div>
-
-    <!-- 5. Seating Chart / Cards -->
-    <section id="seatingContainer"></section>
   </main>
 </div>
 
@@ -1807,7 +1811,11 @@ function renderSeating() {
   } else {
     const bySeat = {};
     roster.forEach(st => { bySeat[st.seat] = st; });
-    const needExtra = roster.length > 24 || Object.keys(bySeat).some(k => parseInt(k.replace('S-',''), 10) > 24);
+    const seatNums = Object.keys(bySeat)
+      .map(k => parseInt(String(k).replace('S-', ''), 10))
+      .filter(n => !isNaN(n));
+    const maxSeat = Math.max(30, ...seatNums, roster.length);
+    const totalRows = Math.ceil(maxSeat / 6);
 
     const renderSeatSlot = (seatNum) => {
       const seatId = `S-${String(seatNum).padStart(2, '0')}`;
@@ -1820,16 +1828,13 @@ function renderSeating() {
     };
 
     let rowsHtml = '';
-    for (let r = 0; r < 4; r++) {
+    for (let r = totalRows - 1; r >= 0; r--) {
       let desksHtml = '';
       for (let col = 0; col < 3; col++) {
         const base = r * 6 + col * 2 + 1;
         desksHtml += `<div class="desk-pair">${renderSeatSlot(base)}${renderSeatSlot(base + 1)}</div>`;
       }
       rowsHtml += `<div class="class-row">${desksHtml}</div>`;
-    }
-    if (needExtra) {
-      rowsHtml += `<div class="class-row"><div class="desk-pair">${renderSeatSlot(25)}${renderSeatSlot(26)}</div><div></div><div></div></div>`;
     }
     container.innerHTML = `<div class="class-rows">${rowsHtml}</div>`;
   }
@@ -2243,7 +2248,7 @@ function restoreStudentById(stuId) {
   const st = removed.splice(idx, 1)[0];
   const roster = getRoster(c);
   if (c.school === 'ma' && roster.some(x => x.seat === st.seat)) {
-    for (let i = 1; i <= 26; i++) {
+    for (let i = 1; i <= Math.max(30, roster.length + 1); i++) {
       const cand = `S-${String(i).padStart(2, '0')}`;
       if (!roster.some(x => x.seat === cand)) { st.seat = cand; break; }
     }
